@@ -9,6 +9,12 @@
         "value": "inter",
         "createdAt": "2026-10-28T10:05:14.564Z",
         "reason": "Inter is mandated for body copy by Nick's own brand brief of Aug 2026 (website-brand-brief.docx); recorded as binding under ## Brand in CLAUDE.md. Not a free choice."
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "0.875rem",
+        "createdAt": "2026-12-03T16:04:08.356Z",
+        "reason": "DESIGN.md typography names this step explicitly: the footer web-design credit is one step below Note so somebody else's line sits visibly under Nick's. Pre-existing (styles.css:606 at HEAD before this session)."
       }
     ]
   }
