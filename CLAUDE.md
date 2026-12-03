@@ -254,4 +254,23 @@ generated comp.
 Its detector does not resolve `calc()`, `var()` or `clamp()`. It therefore
 reports false `cramped-padding` and `flat-type-hierarchy` findings against this
 stylesheet, which uses all three throughout. Measure computed values in a real
-browser before acting on either.
+browser before acting on either. At the time of writing that is 24 findings, all
+of them this, and none of them worth acting on.
+
+### Why the config suppresses what it does
+
+`detector.ignoreValues` stores a reason with each entry. `detector.ignoreFiles`
+stores bare globs with nowhere to put one, so the reason lives here:
+
+- **`og-source.html`** is excluded entirely, with the client's agreement of
+  3 Dec 2026. It is not a page of the site — it is the 1200x630 template that
+  `img/og.png` is rendered from, and the detector grades it as a web page and is
+  wrong four ways at once. Fixed `px` type sizes are correct for an image that
+  is always exactly one size and never reflows; `all-caps-body` is the site's own
+  documented `h1` treatment; and `oversized-h1`, which objects to a headline
+  filling the frame with nothing left above the fold, describes a share card's
+  entire job — a 1200x630 image has no fold. Four separate value-ignores would
+  have muted those values on the real pages too, which is why this is a file
+  exclusion and not four narrower ones.
+  **The cost:** nothing checks that file any more. It is a static template that
+  changes about never, but if it is ever reworked, look at it yourself.

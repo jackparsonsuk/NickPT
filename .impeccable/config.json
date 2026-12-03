@@ -2,7 +2,9 @@
   "buildPath": "code",
   "detector": {
     "ignoreRules": [],
-    "ignoreFiles": [],
+    "ignoreFiles": [
+      "og-source.html"
+    ],
     "ignoreValues": [
       {
         "rule": "overused-font",
