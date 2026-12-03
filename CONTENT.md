@@ -283,6 +283,14 @@ yellow; that colour belongs to the two `.action` links alone.
   second row and cost the sticky bar 40px on every screen. The title, the hero
   and the foot all still say it. If Nick wants it back in the bar, that is a
   real request, not an oversight — it costs the height.
+  **Closed a different way on 3 Dec 2026.** The place is now in the hero's own
+  lead — "a dad of three based in Exeter, Devon" — at the client's suggestion.
+  Before that, the first mention a reader could actually *see* was a photo
+  caption in the About section, below the fold: everything earlier was in the
+  `<title>`, the meta and OG tags, the JSON-LD, or the logo's `alt`, none of
+  which a human reads. The lead costs no bar height and no new element, and it
+  makes DESIGN.md's standing claim that "the hero says Exeter" true for the
+  first time.
 - ~~Point the site at its real domain.~~ **Done, 3 Dec 2026**: nickpt.com,
   confirmed by the client. Canonical, `og:url`, `og:image` and every URL in the
   JSON-LD are absolute and point at `https://nickpt.com/`. The one piece outside
