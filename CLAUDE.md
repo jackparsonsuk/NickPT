@@ -52,6 +52,12 @@ rules break the page quietly if violated:
    computed `background-color`, `color`, `fill` or `stroke` is `rgb(242, 183, 5)`
    should be an `.action`, a `.device li`, or the `.stop`. At the time of writing
    that is 3, 16 and 1.
+
+   **The logo is a fourth yellow object, and the check cannot see it.** Its
+   yellow lives inside `img/logo-reversed.svg`, which loads through an `<img>`,
+   so the DOM query above still returns 3 / 16 / 1 and will keep returning that
+   however much yellow the artwork gains. Count the mark by eye, not by query.
+   It is Nick's own artwork and the rule does not get to overrule it.
 2. **The signature device only counts real things.** A row of `.device` squares
    stands for something countable — six squares for the six-session block, ten
    for the ten. It is Nick's brief's own rule for the motif. If there is nothing
@@ -118,10 +124,25 @@ site must never paper over that.
 ## Brand
 
 The palette, the type and the icon grammar come from **Nick's own brand brief of
-Aug 2026** (`website-brand-brief.docx`, with twelve icon PNGs). Five colours and
-two free Google faces, and he asked for the space to be left for a logo he has
-not chosen yet — the trading name may change with it, so the masthead carries a
-dashed `.logo-slot` rather than a mark.
+Aug 2026** (`website-brand-brief.docx`, with twelve icon PNGs): five colours and
+two free Google faces.
+
+**The logo arrived 3 Dec 2026** — "Logo D, approved November 2026", a pack of
+eleven lockups plus a guide — and settled the trading name as **Nick Davies
+Personal Training**. The guide repeats the five hexes and the two faces below
+without changing a value, so the logo cost the system nothing; only the masthead
+changed. `img/logo-reversed.svg` is the reversed lockup as supplied, placed at
+200px because the guide sets a 180px screen floor and the file carries ~10% clear
+space a side. **Do not shrink it below 200px, recolour it, or crop its clear
+space**; for a light ground use the full-colour file from the pack instead of
+recolouring this one. `img/icon.png` is the pack's square icon, used as favicon.
+
+Two things the logo changed that are easy to miss. It made the sticky bar 106px
+on desktop and 138px below 860px, so **all three `scroll-padding-top` values are
+tuned to measured bar heights** — change the mark or the bar's padding and you
+must re-measure `.masthead` and reset them, or anchor jumps land underneath the
+bar. And the compact scrolling index strip now starts at **860px, not 640px**:
+between those widths the bar used to flex-wrap to three rows and stand 193px.
 
 | Token | Hex | Job |
 | --- | --- | --- |

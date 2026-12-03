@@ -30,7 +30,12 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--unit) * 11);
+  /* Clears the sticky bar so an anchor jump does not land underneath it. The bar
+     is 68px wide open and 106px in the 861–899 band, where the index drops below
+     the mark; 120px covers the taller of the two. Measured, not guessed — if the
+     mark, its height or the bar's padding changes, measure .masthead again at
+     every width and reset all three of these values together. */
+  scroll-padding-top: calc(var(--unit) * 15);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -65,7 +70,7 @@ body {
 
 /* Oswald is condensed and has no italic, which is why the brief pairs it with
    Inter rather than asking it to carry body copy. */
-h1, h2, h3, h4, .wordmark-name {
+h1, h2, h3, h4 {
   font-family: "Oswald", "Arial Narrow", system-ui, sans-serif;
   font-weight: 600;
   color: var(--ink);
@@ -133,51 +138,53 @@ a:hover { text-decoration-thickness: 3px; }
   display: flex;
   flex-wrap: wrap;
   gap: var(--unit) calc(var(--unit) * 3);
-  align-items: baseline;
+  /* Centre, not baseline. The mark is an image, and an image's baseline is its
+     bottom edge, so baseline alignment dropped the index to the foot of the
+     lockup and left it floating low in the bar. */
+  align-items: center;
   justify-content: space-between;
-  padding-block: calc(var(--unit) * 1.5);
+  /* 8px, down from 12px. With the mark's own clear space cropped below, this is
+     what holds the bar at the 65px it stood at before the logo landed. */
+  padding-block: var(--unit);
 }
-/* The logo is not decided yet, so the space for it is marked rather than
-   filled — the same dashed grammar as every other thing Nick still owes. */
+/* Nick's logo arrived Nov 2026 and the slot it stood in is gone. The reversed
+   artwork is the version the guide names for a dark ground. */
 .wordmark {
   text-decoration: none;
   display: flex;
   align-items: center;
-  gap: calc(var(--unit) * 1.5);
+  /* No gap: the SVG carries 24 units of clear space on every side, so the
+     guide's own margin is already in the box. A gap here would double it. */
 }
-/* PROVISIONAL stand-in for a logo Nick has not chosen. Set in Oswald at the
-   documented label step rather than drawn, so it inherits the type system and
-   ships no asset. Paper on the ink masthead — never --signal, which is spoken
-   for. text-indent cancels the trailing letter-space so NPT sits centred. */
-.logo-mark {
+/* 200px placed width. The artwork's clear space is ~10% a side, so the mark
+   itself sets at 180px — the floor the guide gives for screen, below which
+   PERSONAL TRAINING stops being readable. Do not shrink this past 200px.
+
+   The height is cut to the mark and the overspill cropped, rather than left at
+   the 72px the file's own box comes to. The file carries 24 units of clear space
+   on every side; at this width that is ~10px of nothing above and below, which
+   on a sticky bar is 20px of a phone screen spent twice over, and the bar stood
+   106px against the 65px it stood at before the logo. object-fit does the crop
+   in CSS, so the artwork itself is untouched and the horizontal clear space —
+   the side the index actually sits on — is still there in full. The content is
+   centred in the file to within a quarter-unit, so a centre crop takes the
+   margin off evenly and no part of the mark is cut.
+
+   Vertically the guide's margin is then larger than the bar's own padding. What
+   it protects against is text and images, and there are none: above is the top
+   of the window, below is the hero's own ground. Anything that ever does sit
+   above or below the mark must restore the full box. */
+.logo {
   flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: "Oswald", "Arial Narrow", system-ui, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-indent: 0.08em;
-}
-.wordmark-text { display: flex; flex-direction: column; }
-.wordmark-name {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--paper);
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-}
-.wordmark-role {
-  font-family: "Oswald", "Arial Narrow", system-ui, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  color: var(--grey);
+  display: block;
+  width: 200px;
+  /* 54px, not the 52px the mark measures at this width. The crop is centred and
+     the mark is centred in the file to within a quarter-unit, so 52px clears the
+     artwork by about a pixel at each end — true, but close enough that a zoom
+     level rounding the wrong way would shave the top of the caps. The spare two
+     pixels cost nothing and take the question off the table. */
+  height: 54px;
+  object-fit: cover;
 }
 .nav ul {
   display: flex;
@@ -217,6 +224,15 @@ a:hover { text-decoration-thickness: 3px; }
 }
 /* The panel carries the same index/body seam as every sheet section, so the
    page has one left edge rather than two. */
+/* The opening panel takes half the top padding the other two ink panels take.
+   They sit between sections and need the full measure to separate two grounds;
+   this one sits under the masthead, which is the same ink, so the padding does
+   not read as separation — it reads as an empty bar two to three times the
+   height of the real one before the page starts. Halved, the headline comes up
+   the screen and the panel still clears the bar. The bottom stays full: that
+   edge does divide two grounds. */
+#start { padding-top: clamp(calc(var(--unit) * 3.5), 5.5vw, calc(var(--unit) * 7.5)); }
+
 .notice .law { border-top: 3px solid var(--grey); padding-top: calc(var(--unit) * 4); }
 .notice .law-index { border-top: none; padding-top: 0; }
 .notice .law-label { color: var(--grey); }
@@ -623,36 +639,33 @@ a:hover { text-decoration-thickness: 3px; }
   .nav a { padding-inline: calc(var(--unit) * 1.5); }
   .nav li:first-child a { margin-inline-start: calc(var(--unit) * -1.5); }
   .foot a { display: inline-block; padding-block: calc(var(--unit) * 0.75); }
-  /* Thumb-sized nav links push the masthead past the 88px the desktop bar needs
-     — between 641px and 860px it wraps to two rows and stands 101px tall, which
-     the default scroll padding would land anchors underneath. */
-  html { scroll-padding-top: calc(var(--unit) * 15); }
+  /* Thumb-sized index links make the bar taller than a mouse does. This figure
+     only governs above 860px, where the index still sits beside the mark and
+     wraps below it under 1000px: 120px there on a touch device, against 106px
+     with a mouse. Narrower than that the strip takes over and sets its own,
+     further down the file. */
+  html { scroll-padding-top: calc(var(--unit) * 16); }
 }
 
 /* ---------- narrow ---------- */
 
 @media (max-width: 860px) {
-  .law { grid-template-columns: 1fr; gap: calc(var(--unit) * 3); }
-  /* The mark + tracked uppercase label above a heading is an eyebrow, which the
-     craft floor bans outright. Keep the rule and the mark; the label only
-     restated the heading beneath it. */
-  .law-index { position: static; }
-  .law-label { display: none; }
-  .notice .law-index { display: none; }
-  .notice .law { padding-top: calc(var(--unit) * 3); }
-  .mark { width: 24px; height: 24px; }
-}
+  /* The masthead stays sticky here. The page is fourteen screens long, and the
+     previous static header spent 173px of an 812px screen once and never gave it
+     back — which pushed the action below the fold on any handset with browser
+     chrome. Two compact rows instead: the wordmark, then a full-bleed index
+     strip that scrolls sideways and stays put.
 
-@media (max-width: 640px) {
-  /* The masthead stays sticky here. The page is fourteen screens long on a phone,
-     and the previous static header spent 173px of an 812px screen once and never
-     gave it back — which pushed the action below the fold on any handset with
-     browser chrome. Two compact rows instead: the wordmark, then a full-bleed
-     index strip that scrolls sideways and stays put. */
+     This treatment starts at 860px, not 640px. Between those two the bar used to
+     be left to flex-wrap, on the belief — written into the comment that stood
+     here — that it made two rows and stood 101px. It did not: the six index
+     items wrapped to three rows of their own and the bar measured 193px on a
+     touch device, taller than the phone layout it was meant to improve on, with
+     the scroll padding set for 120px so every anchor landed underneath it. The
+     strip is simply the better bar at any width where the index does not fit
+     beside the mark, and the logo made that band wider. */
   .masthead-in { display: block; padding-block: 0; }
   .wordmark { padding-block: calc(var(--unit) * 1.25); }
-  .wordmark-name { font-size: 1.0625rem; }
-  .logo-slot { width: 28px; height: 28px; }
 
   .nav { margin-inline: calc(var(--unit) * -3); }
   .nav ul {
@@ -681,6 +694,26 @@ a:hover { text-decoration-thickness: 3px; }
     border-bottom-width: 3px;
   }
   .nav li:first-child a { margin-inline-start: calc(var(--unit) * -1.5); }
+
+  /* The strip bar is 117px, mouse or thumb, at every width it covers. One figure
+     serves the whole range, which is why the phone block no longer sets its own. */
+  html { scroll-padding-top: calc(var(--unit) * 16); }
+
+  .law { grid-template-columns: 1fr; gap: calc(var(--unit) * 3); }
+  /* The mark + tracked uppercase label above a heading is an eyebrow, which the
+     craft floor bans outright. Keep the rule and the mark; the label only
+     restated the heading beneath it. */
+  .law-index { position: static; }
+  .law-label { display: none; }
+  .notice .law-index { display: none; }
+  .notice .law { padding-top: calc(var(--unit) * 3); }
+  .mark { width: 24px; height: 24px; }
+}
+
+@media (max-width: 640px) {
+  /* The masthead treatment for this width now starts at 860px, above. The logo
+     holds its 200px here as well: the guide's 180px floor is a screen figure,
+     not a desktop one, and a phone is where PERSONAL TRAINING goes first. */
 
   /* Buy back the first viewport so the action clears the fold. */
   .notice { padding-block: calc(var(--unit) * 5); }
@@ -720,9 +753,8 @@ a:hover { text-decoration-thickness: 3px; }
   }
   .link-out { min-height: 44px; }
 
-  /* The sticky bar is 102px here, not the 88px the desktop one is, so anchor
-     jumps would otherwise land underneath it. */
-  html { scroll-padding-top: calc(var(--unit) * 14); }
+  /* No scroll padding here: the bar is the same strip, and the same height, as
+     it is all the way up to 860px, so that block's figure already covers it. */
 
   .foot-in { gap: calc(var(--unit) * 2) calc(var(--unit) * 4); }
   .foot a { display: inline-block; padding-block: calc(var(--unit) * 0.75); }

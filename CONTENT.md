@@ -236,14 +236,16 @@ Needed before the credit goes in:
    audience. He asked for it, so this is a confirmation, not a question — but it
    should be in writing.
 
-**Settled and built, 24 Aug 2026.** The credit reads *"Made by Jack — websites for
-businesses in Exeter and the South West. jwjparsons@gmail.com"*, on its own row
-below Nick's two footer lines, dimmer and a size down, with the address as the
-only link. Supplied by Jack Parsons, who confirmed the address is fine to publish.
+**Settled and built, 24 Aug 2026; changed 3 Dec 2026.** The credit reads *"Made by
+Jack — websites for businesses in Exeter and the South West. jackweb.design"*, on
+its own row below Nick's two footer lines, dimmer and a size down, with the
+domain as the only link. Supplied by Jack Parsons.
 
-One caveat worth revisiting: a plain `mailto:` in the markup will be harvested.
-That was accepted knowingly, but a role address on a domain would age better than
-a personal Gmail if enquiries ever pick up.
+It was a `mailto:` to a personal Gmail until 3 Dec 2026, when Jack asked for
+`https://jackweb.design/` in its place. That also settles the caveat recorded
+here at the time — that a plain `mailto:` in the markup would be harvested, and
+that a domain would age better than a Gmail if enquiries ever picked up. There is
+now no email address anywhere in the markup but Nick's own.
 
 Design note for whoever adds it: the footer is the `.foot` block at the end of
 `index.html`, currently two lines inside `.foot-in`. A third line fits the
@@ -254,19 +256,23 @@ yellow; that colour belongs to the two `.action` links alone.
 
 ## 9. Before launch
 
-- **Replace the stand-in monogram.** The dashed `.logo-slot` was replaced on
-  **28 Oct 2026** by `.logo-mark`: a 34×34 paper square carrying **NPT** in ink,
-  set in Oswald at the documented label step (`0.75rem`, weight 500, `0.08em`
-  tracking) rather than drawn, so it ships no asset and deletes in one line. It
-  is `aria-hidden` because the wordmark beside it already says the name, and it
-  carries `data-draft` to mark it provisional in the markup.
-  **It is a holding device, not a logo.** Nick has still not chosen a real mark,
-  and the trading name may change with it (see `## Brand` in `CLAUDE.md`). It is
-  deliberately plain so that it reads as typography rather than as an identity —
-  if it starts looking like a logo people have got used to, that is a problem,
-  not a success. The wordmark also stands perfectly well with no mark at all.
+- ~~**Replace the stand-in monogram.**~~ **Done, 3 Dec 2026.** Nick supplied the
+  logo pack and guide, and the `.logo-mark` NPT monogram — itself the
+  replacement for the earlier dashed `.logo-slot` — is gone with it, along with
+  the typed `Nick Davies` / `Personal training · Exeter` lockup beside it. The
+  masthead now carries `img/logo-reversed.svg` alone, at 200px, alt text
+  "Nick Davies Personal Training, Exeter". The trading name is settled as
+  **Nick Davies Personal Training**, so the "the name may change with it"
+  caveat that governed this entry is spent.
+  The one thing that was lost: the masthead no longer says **Exeter**. The
+  lockup has no room for it, and a place line beside it pushed the index onto a
+  second row and cost the sticky bar 40px on every screen. The title, the hero
+  and the foot all still say it. If Nick wants it back in the bar, that is a
+  real request, not an oversight — it costs the height.
 - Point the site at its real domain.
-- Add a real favicon.
+- ~~Add a real favicon.~~ **Done, 3 Dec 2026**: `img/icon.png`, the pack's own
+  square icon (the N over its plate-yellow block above the three session
+  squares) on a paper ground, wired as both `icon` and `apple-touch-icon`.
 - Add an OG share image, 1200x630, and `og:url`. The whole site converts through
   a link pasted into WhatsApp, and with no image that renders as a bare grey card.
 - There is deliberately **no** `rel=canonical` tag. Add a self-referential one only

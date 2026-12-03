@@ -85,13 +85,12 @@ so the site has to read as his, not as a Thrive sub-page.
 
 ### Undecided — do not invent
 
-- **The logo, and the trading name.** As of 2026-09-02 Nick has not chosen a
-  logo and says he is "still questioning the name", so the name may move with
-  it. He asked for the space to be held throughout; the masthead carries a
-  dashed slot. Do not invent a mark, and do not fill the slot.
-- **How much of the brand is settled.** The Aug 2026 brief supplies colours,
-  type, a signature device and twelve icons, and Nick describes all of it as a
-  work in progress. Treat the palette and type as current, not final.
+- **How much of the rest of the brand is settled.** The Aug 2026 brief supplies
+  colours, type, a signature device and twelve icons, and Nick described all of
+  it as a work in progress. The Nov 2026 logo guide restates the same five
+  colours and the same two faces without changing a value, which is good
+  evidence the palette and type have held — but Nick has not said so in as many
+  words, so treat them as current rather than final.
 - The exact awarding body and completion date of the PT qualification. As of
   2026-08-19 it is **in progress, due by Christmas 2026** — which resolves the
   earlier open question of whether it was already held.
@@ -109,6 +108,20 @@ so the site has to read as his, not as a Thrive sub-page.
 
 ## Brand Commitments
 
+- **The logo and the trading name are settled.** Nick supplied a logo pack and a
+  two-page guide on **3 Dec 2026**, marked "Logo D, approved November 2026". The
+  trading name it fixes is **Nick Davies Personal Training**, which closes the
+  "still questioning the name" question open since 2026-09-02. The pack ships
+  eleven lockups (full colour, reversed, on-yellow, greyscale; each transparent
+  and on a ground) as PNG, PDF and SVG, plus a square icon and social banners.
+  The guide's own rules, which bind: clear space is the shaded margin already
+  built into every file; minimum size is 35mm in print and **180px on screen**,
+  below which PERSONAL TRAINING stops being readable; never stretch, squash,
+  rotate or recolour it; never put the full-colour version on yellow (the yellow
+  block disappears); never add a shadow, outline or effect; never place it on a
+  busy photo without a solid panel behind it. Pick by ground — light: full
+  colour; dark or photo: reversed; plate yellow: the on-yellow version; one
+  colour print: greyscale.
 - Name: Nick Davies. Location: Exeter, UK. **Stated reach widened to "Exeter and
   the South West" on 24 Aug 2026** at the client's instruction, to leave room for
   growth; he expects to decline anything too far out. The claim lives in the

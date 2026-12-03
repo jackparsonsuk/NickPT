@@ -102,6 +102,9 @@ components:
     textColor: "{colors.paper}"
     rounded: "{rounded.none}"
     padding: "clamp(56px, 11vw, 120px) 0"
+  notice-opening:
+    extends: "notice"
+    paddingTop: "clamp(28px, 5.5vw, 60px)"
   sheet:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.steel}"
@@ -112,12 +115,12 @@ components:
   masthead:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.paper}"
-    padding: "12px 0"
-  logo-slot:
-    width: "34px"
-    height: "34px"
-    borderColor: "{colors.grey}"
-    borderStyle: "2px dashed"
+    padding: "8px 0"
+  logo:
+    src: "img/logo-reversed.svg"
+    width: "200px"
+    height: "54px"
+    objectFit: "cover"
   foot:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.paper}"
@@ -167,9 +170,10 @@ components:
 > Oswald and Inter, a twelve-icon set on a 24-unit grid, and a signature device
 > of small squares standing in for a training log. The thesis, the layout law and
 > the flat-overprint contract are unchanged; the palette, the type and the mark
-> grammar below are his. **This is provisional**: he says the brand is still in
-> progress, the logo is undecided and the trading name may change with it, which
-> is why the masthead carries a marked logo slot rather than a mark. Anything in
+> grammar below are his. He said the brand was still in progress, and **the logo
+> since arrived** — Logo D, approved Nov 2026, supplied 3 Dec with a guide that
+> repeats these five colours and two faces without changing a value. The masthead
+> carries the reversed lockup; the slot it replaced is gone. Anything in
 > this document that survives from the earlier petrol/Archivo build has been
 > rewritten rather than layered over, so there is one record, not two.
 
@@ -240,7 +244,7 @@ Oswald is condensed, so the same rem step sets appreciably more per line than th
 - **Lead** (Inter 400, `clamp(1.3125rem, 1.2rem + 0.5vw, 1.5rem)`, 1.6): The one-paragraph answer under a panel heading. Max 46ch.
 - **Body** (Inter 400, `clamp(1.0625rem, 0.98rem + 0.38vw, 1.1875rem)`, 1.6): All prose. Measure is 68ch (`--measure`); tick-row prose tightens to 58ch and panel notes to 44ch. Emphasis inside body copy is Inter SemiBold (600), never italic.
 - **Note** (Inter, `0.9375rem`): Placeholder text, figure captions, footer, panel notes. The web-design credit in the footer is the one step below it, `0.875rem`, so somebody else's line sits visibly under Nick's.
-- **Label** (Oswald 500, `0.75rem`, uppercase): Tracked small caps in graded settings — `0.08em` on nav links, `0.09em` on the wordmark, `0.11em` on the wordmark role, `0.12em` on contact terms and citations, `0.14em` on index labels.
+- **Label** (Oswald 500, `0.75rem`, uppercase): Tracked small caps in graded settings — `0.08em` on nav links, `0.12em` on contact terms and citations, `0.14em` on index labels. The `0.09em` and `0.11em` settings went with the typed wordmark when the logo replaced it; the lockup sets its own.
 - **Action** (Oswald 600, uppercase, `0.06em`): The button. The brief sets buttons, nav and labels in Oswald Medium uppercase; the action takes Semibold because it is the one that has to be found.
 
 All headings carry `text-wrap: balance` and a `ch` cap, so a heading never leaves an orphan.
@@ -261,13 +265,15 @@ All headings carry `text-wrap: balance` and a `ch` cap, so a heading never leave
 
 **The layout law** — `.law` — is a two-column grid: a `minmax(0, 15rem)` margin index column and a `minmax(0, 1fr)` body column, separated by a `40px` gap, aligned to the start. All nine sections use it without exception, including the three ink panels, which is why the seam runs unbroken from masthead to footer. The index column is `position: sticky` at `104px` and carries a 3px top rule (ink on paper, grey on ink) plus the section's mark and label. The body column carries the heading, the answer, and everything else.
 
-**Section rhythm** is a clamp, not a fixed value: ink panels breathe at `clamp(56px, 11vw, 120px)` block padding, paper sheets at `clamp(56px, 9vw, 104px)`. Sticky-nav scroll offset is `88px`.
+**Section rhythm** is a clamp, not a fixed value: ink panels breathe at `clamp(56px, 11vw, 120px)` block padding, paper sheets at `clamp(56px, 9vw, 104px)`.
+
+**The opening panel takes half of that on top** — `clamp(28px, 5.5vw, 60px)`, its bottom unchanged. The full measure separates two grounds, which is what it does on the Christmas and contact panels. Under the masthead it separates ink from ink, so it does not read as rhythm at all: it reads as an empty bar two or three times the height of the real one before the page starts. The headline is the first viewport's whole job and the padding was pushing it down the screen for nothing.
 
 **Spacing** is a single `8px` unit (`--unit`) multiplied in place. The multipliers actually in use are ×1, ×1.5, ×2, ×2.5, ×3, ×4, ×5, ×6, ×7, ×11, ×13 and ×15 — everything resolves to a whole multiple of 4px, with one ×1.25 (10px) sub-step on the outbound-link icon gap. New spacing is written as `calc(var(--unit) * n)`, never as a raw pixel value.
 
 **Breakpoints** are two, both `max-width`:
-- **≤860px** — the law collapses to one column with a `24px` gap; the index column stops being sticky; `.law-label` is hidden (see The No Eyebrow Rule); the index column is removed entirely from ink panels; marks drop from 48px to 24px.
-- **≤640px** — the masthead stays sticky but stacks into two compact rows; nav becomes a full-bleed sideways-scrolling strip of 44px links; the action becomes a full-width centred block; tick rows narrow their icon column from 32px to 24px; the logo slot drops to 28px and the session device to 13px squares.
+- **≤860px** — the law collapses to one column with a `24px` gap; the index column stops being sticky; `.law-label` is hidden (see The No Eyebrow Rule); the index column is removed entirely from ink panels; marks drop from 48px to 24px. **The masthead also stacks here**: two compact rows, the mark then a full-bleed sideways-scrolling strip of 44px links. That treatment used to start at 640px, and between the two the bar was left to flex-wrap — which made three rows and a 193px bar, taller than the phone layout it sat above.
+- **≤640px** — the action becomes a full-width centred block; tick rows narrow their icon column from 32px to 24px; the session device drops to 13px squares. The mark keeps its 200px: the guide's 180px floor is a screen figure, and a phone is where PERSONAL TRAINING goes first.
 
 ### Named Rules
 
@@ -330,9 +336,15 @@ The page's only button. It appears three times — in the opening panel, on the 
 
 `.device` — the brand's signature motif, and the only other yellow object on the page. A flush flex row of 15px plate-yellow squares on a 5px gap (13px below 641px), one square per session bought, sitting directly above its money figure. It carries `aria-hidden` because the count is written out beneath it in words, and it has **no `max-width`**: capped, ten squares wrapped eight-and-two, which reads as a row that broke rather than as a count. See The Real-Count Rule — this is the only place on the page that earns it.
 
-### Masthead and Logo Slot
+### Masthead and Logo
 
-The sticky ink bar. The wordmark is a flex row: a 34px 2px-dashed grey square where the logo will go, then the name in Oswald 600 uppercase at `0.09em` over the role line in Oswald 500 uppercase at `0.11em` in grey. The slot is a placeholder in the same language as every other one on the page, and it exists because Nick asked for the space to be held while the logo and the trading name are decided.
+The sticky ink bar, 70px open and 119px once it stacks. It holds Nick's logo and the index, centre-aligned — not baseline, which puts an image's bottom edge on the baseline and left the index floating low.
+
+The mark is `img/logo-reversed.svg`, the reversed lockup from the Nov 2026 pack, used as supplied. It is placed at **200px wide**, which is what the guide's 180px screen floor costs once the file's own clear space is counted: the artwork is ~10% margin a side, so 200px of file is 180px of mark. Below that, PERSONAL TRAINING stops being readable, so 200px is a floor and not a preference.
+
+Its height is cut to **54px with `object-fit: cover`**, which crops the file's vertical clear space in CSS and leaves the artwork untouched. Uncropped the box is 72px, and the bar stood at 106px against the 65px it had before the logo — ~20px of guaranteed nothing, paid for on a sticky bar on every screen. The mark is centred in its file to within a quarter-unit, so a centre crop takes the margin off evenly; the window lands at 21.6–147.2 user units against content at 24.95–144.35, clearing the artwork by about three units at each end. Horizontally nothing is cropped at all, which is the side the index actually sits on. The guide's margin is therefore larger than the bar's 8px padding vertically — admissible only because what it protects against is text and images, and above the mark is the top of the window and below it the hero's own ground. **Anything that ever sits above or below the mark must restore the full box.**
+
+The lockup already reads "personal training", so no role line sits beside it. A place line did, briefly, and it pushed the index onto a second row — the masthead no longer says Exeter, which the title, the hero and the foot all still do.
 
 ### Notice Panel
 
@@ -365,9 +377,11 @@ The Thrive Collective link out. Inline-flex, ink text, 3px ink underline, Oswald
 
 Six text links in the sticky ink masthead, Oswald 500 uppercase at `0.9375rem` on a `0.08em` track and a 32px flex gap, each sitting over a transparent underline channel. Hover and the scroll-spy current state both fill that channel paper over 160ms — the same treatment for both, so the current section reads as a hover that stayed. `aria-current="true"` is the state carrier, set by an IntersectionObserver with a `-45%/-50%` root margin; the styling hangs off the ARIA attribute, not a class.
 
-Below 641px the masthead becomes two compact rows — wordmark, then a full-bleed index strip that scrolls sideways — and **stays sticky**. It was `position: static` there originally, which spent 173px of an 812px screen once and never returned it, pushing the action below the fold on any handset with browser chrome. The strip carries no fade at its overflow edge, because the contract bans gradients: the affordance is the cut item itself. The channel becomes the link's full 44px height, which makes the current section far more legible than a 2px line under text.
+Below 861px the masthead becomes two compact rows — mark, then a full-bleed index strip that scrolls sideways — and **stays sticky**. It was `position: static` there originally, which spent 173px of an 812px screen once and never returned it, pushing the action below the fold on any handset with browser chrome. The strip carries no fade at its overflow edge, because the contract bans gradients: the affordance is the cut item itself. The channel becomes the link's full 44px height, which makes the current section far more legible than a 2px line under text.
 
-`scroll-padding-top` is not one value. The desktop bar is 69px and takes `88px`; the narrow bar is 102px and takes `112px`; a coarse pointer between 641 and 860px wraps the bar to 115px and takes `120px`. Change a bar height and this must move with it, or anchor jumps land underneath the masthead.
+The strip used to start at 641px, and from there to 860px the bar was simply left to flex-wrap. The comment that stood here claimed that made two rows and a 115px bar. It did not: the six index items wrapped to three rows of their own and the bar measured 193px on a touch device — taller than the phone layout below it — while the scroll padding was set for 120px, so every anchor in that band landed underneath the bar. The strip is the better bar at any width where the index will not fit beside the mark, and the logo widened that band.
+
+`scroll-padding-top` is not one value, and every value is **measured, not reasoned**. The open bar is 70px and takes `120px`, which also covers the 861–899px band where the index wraps below the mark and the bar reaches 108px. A coarse pointer takes `128px`, because thumb-sized links make that same band 120px. The stacked strip bar is 119px at every width it covers, mouse or thumb, and takes `128px`; the phone block sets nothing of its own, because it is the same bar at the same height. Change the mark, its height or the bar's padding and all three must be re-measured together, or anchor jumps land underneath the masthead.
 
 ### Contact Details
 
@@ -375,9 +389,9 @@ A flex-wrapped definition list under a 2px rule. Terms are tracked uppercase Osw
 
 ### Placeholder Markers
 
-Four shapes, one language, all in 2px dashed grey:
+Three shapes, one language, all in 2px dashed grey. There were four until the
+logo landed on 3 Dec 2026 and took the masthead slot with it:
 - **Draft note** — an inline strip of text stating exactly what is unconfirmed. On ink it switches to `.on-dark`, which is grey on grey.
-- **Logo slot** — a 34px square in the masthead, holding the space for a logo that has not been chosen (28px below 641px).
 - **Image slot** — a 16:9 field at 10% grey with a caption naming the asset and its minimum size. `.slots` tiles four of them in a fixed two-column grid for the gallery; the column count is fixed rather than `auto-fit`, which resolved to three in the body column and orphaned the fourth slot on its own row.
 - **Quote block** — a dashed container holding placeholder testimonial copy and a placeholder citation.
 
@@ -406,9 +420,9 @@ A 3px solid ink outline at 3px offset on every link and button, switching to pap
 - **Do** draw any new mark in Nick's grammar: stroked shapes on a 24-unit grid, `stroke-width="2"` as an attribute on the symbol, square caps and joins, rendered only at 48px or 24px.
 - **Do** scope paragraph colour rules to their ground (`.sheet .law-body > p`), so a light-ground rule cannot outrank `.lead` or `.draft.on-dark` on the ink panels.
 - **Do** write the finished state as the CSS default and let JS remove it, so no-JS and reduced-motion visitors get the complete reading.
-- **Do** mark unfinished content visibly in 2px dashed grey with a `data-draft` or `data-slot` hook, and say plainly what is missing — the masthead logo slot included.
+- **Do** mark unfinished content visibly in 2px dashed grey with a `data-draft` or `data-slot` hook, and say plainly what is missing.
 - **Do** separate blocks with a ruled line or a ground change.
-- **Do** keep `scroll-padding-top` in step with the masthead height at every breakpoint and pointer type; there are three values and they are not interchangeable.
+- **Do** keep `scroll-padding-top` in step with the masthead height at every breakpoint and pointer type; there are three values, they are not interchangeable, and each is a number someone measured in a browser rather than worked out.
 - **Do** size tap targets from `pointer: coarse`, not from a width breakpoint.
 - **Do** reach for `.rows` before inventing a new list arrangement, and for an existing type step before adding one to the ramp.
 
@@ -435,9 +449,9 @@ A 3px solid ink outline at 3px offset on every link and button, switching to pap
 
 **Font hosting.** Oswald and Inter currently load from the Google Fonts CDN via `<link>` in `index.html`, with `preconnect` to `fonts.googleapis.com` and `fonts.gstatic.com` and `display=swap`. Whether to self-host the two families instead is an open decision with the user and is not settled in either direction.
 
-**The logo, and the name.** Nick has not chosen a logo and says the trading name may change with it. The masthead holds a 34px dashed slot in its place, and the wordmark next to it is text. Neither is a final decision; when the logo lands, it replaces the slot and the slot's rule goes with it.
+**Exeter in the masthead.** The bar used to say "Personal training · Exeter" beside the monogram. The lockup supplies the trade but not the place, and a place line beside it pushed the index onto a second row and cost the sticky bar 40px on every screen, so it went. The title, the hero and the foot all still say Exeter. Putting it back in the bar is a decision available to Nick at a known price in height — it is not an oversight.
 
-**How much yellow.** Nick's own mockups use plate yellow more freely than this build does — a yellow square before the wordmark, a yellow accent inside several icons, a yellow header bar on a price block. This build keeps it to three kinds of object, on the reading that the accent is worth more where it is rare. That is a judgement, not a finding, and it is his to overturn.
+**How much yellow.** Nick's own mockups use plate yellow more freely than this build does — a yellow accent inside several icons, a yellow header bar on a price block. This build keeps it to three kinds of object plus the logo, on the reading that the accent is worth more where it is rare. That is a judgement, not a finding, and it is his to overturn. Note that the logo's yellow is invisible to the audit query in `CLAUDE.md`, because it lives inside an SVG loaded through an `<img>`: that check still returns 3 / 16 / 1 and always will.
 
 Every other visual decision recorded above is closed.
 

@@ -6,6 +6,11 @@
 <title>Nick Davies — Personal Training, Exeter &amp; the South West</title>
 <meta name="description" content="Personal training in Exeter and the South West for dads who want to keep up with their kids and be there for them. One-to-one sessions, dads and lads groups, gym confidence classes and online coaching with Nick Davies.">
 <meta name="theme-color" content="#141B22">
+<!-- The icon from Nick's Nov 2026 logo pack, as supplied: the N device over its
+     plate-yellow block, with the three session squares beneath. On paper ground
+     so it holds up against both a light and a dark browser chrome. -->
+<link rel="icon" href="img/icon.png" sizes="any">
+<link rel="apple-touch-icon" href="img/icon.png">
 <!-- No rel=canonical until a real domain exists: a wrong canonical is worse than
      none, and a placeholder one hands the site to somebody else's domain.
      Add og:url and og:image at the same time. -->
@@ -20,11 +25,11 @@
 <body>
 <!--
 THESIS: A trainer's page in the register of a public-health notice, not a gym advert. It refuses the arms-folded trainer hero and the cream-and-serif wellness page alike, because both are advertising and this is information.
-OWN-WORLD: Nick's brand, Aug 2026 brief. Ink #141B22 fields over paper #ECEDE9, steel #2E4756 text, grey #7A8C99 on dark grounds only, plate yellow #F2B705 as punctuation — the action, the session device, the headline stop, nothing else. Authored section marks in Nick's own icon grammar: 24-unit grid, even 2-unit stroke, square corners and ends, each in the margin index column beside its heading. Oswald display and labels, Inter text. Flat overprint only: no shadow, no gradient, anywhere.
+OWN-WORLD: Nick's brand, Aug 2026 brief and the Nov 2026 logo guide. Ink #141B22 fields over paper #ECEDE9, steel #2E4756 text, grey #7A8C99 on dark grounds only, plate yellow #F2B705 as punctuation — the action, the session device, the headline stop, and the logo, nothing else. Authored section marks in Nick's own icon grammar: 24-unit grid, even 2-unit stroke, square corners and ends, each in the margin index column beside its heading. Oswald display and labels, Inter text. Flat overprint only: no shadow, no gradient, anywhere.
 STORY: A dad who is tired of watching his kids play from the sofa reads plain answers to his own questions — what happens, where, what it costs — recognises Nick as a man who sat in the same seat, and sends one message.
 FIRST VIEWPORT: Full-bleed ink panel, no photograph and no illustration. The reader's own situation named reversed out large, answered directly beneath in one short paragraph, and the yellow action on the panel's own grid line. Nothing else is in the frame.
 FORM: Plain English, candidate 4 of the grounded list, seed bc25206d.
-PROVISIONAL: Nick's brand is not settled — the logo is undecided and the trading name may still change, so the masthead carries a marked logo slot rather than a mark. Palette, type and icon grammar are his brief; the fifth colour, grey, is confined to dark grounds because it is 2.96:1 on paper and would fail AA anywhere else.
+SETTLED: the logo landed Nov 2026 — Logo D, with a guide — and the trading name settled with it as NICK DAVIES PERSONAL TRAINING. The masthead carries the reversed artwork as supplied, at the 200px its 180px screen floor forces; the slot and its dashed grammar are gone. The guide's five colours and two faces are the Aug brief's unchanged, so nothing else in the system moved. The fifth colour, grey, is still confined to dark grounds because it is 2.96:1 on paper and would fail AA anywhere else. What is still open is the build's own narrowing, not Nick's: his brief and his guide both permit more yellow than these three objects and one logo use.
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 -->
 
@@ -96,15 +101,17 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 <header class="masthead">
   <div class="shell masthead-in">
     <a class="wordmark" href="#top">
-      <!-- PROVISIONAL: a monogram standing in until Nick picks a real mark, which
-           may change the trading name with it. Set in Oswald at the documented
-           label step rather than drawn, so it adds no asset and deletes in one
-           line. aria-hidden because the wordmark beside it already says the name. -->
-      <span class="logo-mark" data-draft aria-hidden="true">NPT</span>
-      <span class="wordmark-text">
-        <span class="wordmark-name">Nick Davies</span>
-        <span class="wordmark-role">Personal training · Exeter</span>
-      </span>
+      <!-- Logo D, approved Nov 2026, as supplied. The reversed artwork is the
+           version the guide specifies for a dark ground, and the masthead is ink.
+           The file carries its own 24-unit clear space, so the gap to the nav is
+           larger than the box suggests — that is the guide's margin, not padding
+           to tune. The lockup already reads "personal training", so only the
+           lockup stands alone: at the 200px the guide's floor forces, a place
+           line beside it pushed the nav onto a second row and cost the sticky
+           bar 40px on every screen. The title, the hero and the foot all say
+           Exeter, and the first of those is two lines below this. -->
+      <img class="logo" src="img/logo-reversed.svg" width="465" height="169"
+           alt="Nick Davies Personal Training, Exeter">
     </a>
     <nav class="nav" aria-label="Sections">
       <ul>
@@ -405,7 +412,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
   <div class="shell foot-in">
     <p>Nick Davies · Personal training · Exeter and the South West</p>
     <p><a href="https://www.thrivecollectiveexeter.co.uk/">Thrive Collective</a> · <a href="https://instagram.com/nick_pt_exeter" rel="me">Instagram</a></p>
-    <p class="foot-credit">Made by Jack — websites for businesses in Exeter and the South West. <a href="mailto:jwjparsons@gmail.com">jwjparsons@gmail.com</a></p>
+    <p class="foot-credit">Made by Jack — websites for businesses in Exeter and the South West. <a href="https://jackweb.design/">jackweb.design</a></p>
   </div>
 </footer>
 
