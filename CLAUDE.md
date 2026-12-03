@@ -140,6 +140,17 @@ site must never paper over that.
   none — if it ever does, they need to come from him.
 - **The page is positioned for dads** who want to keep up with their kids and be
   there for them. That narrowing was the user's explicit direction on 19 Aug 2026.
+  **The headline stopped naming them on 3 Dec 2026**, also at the user's
+  direction and against the recommendation recorded in `CONTENT.md`: the `h1`
+  now reads "Personal training for those who want to keep up, and stay there".
+  Everything else still names dads — the lead, the dads-and-lads and
+  dads-and-daughters groups, the whole sofa story — so the page addresses
+  anyone and still speaks to dads. Five strings carry that headline and they
+  move together or not at all: the `h1`, `meta description`, `og:description`,
+  `og:image:alt`, and the JSON-LD `description`, plus the `h1` in
+  `og-source.html`, which means **changing the headline means regenerating
+  `img/og.png`**. The audience in `PRODUCT.md` was not re-decided and still
+  reads dads first.
 - **His story is credential, not product.** The ME and the sofa establish why he
   is trustworthy. The page is explicitly *not* positioned as chronic-illness
   coaching or as a weight-loss programme — the user ruled both out.

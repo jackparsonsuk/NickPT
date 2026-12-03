@@ -37,6 +37,45 @@ Dropped in the rewrite, and available if Nick wants it back: his background in
 **business management, teaching and leadership**. It is a sourced fact from his
 public Thrive bio and adds credibility, but the new copy does not mention it.
 
+### The headline stopped naming dads — 3 Dec 2026
+
+| Was | Now |
+|---|---|
+| Personal training for **dads** who want to keep up, and **be** there | Personal training for **those** who want to keep up, and **stay** there |
+
+The client's own wording, and his call. It was made against a recommendation to
+keep the old line, which is recorded here so the reasoning is not lost rather
+than to reopen it:
+
+- "Dads who want to keep up" is the one claim a trainer down the road cannot
+  truthfully copy. "Those who want to keep up" could be any of them.
+- The narrowing to dads was itself the client's explicit direction of
+  19 Aug 2026, and the rest of the page is built on it — the lead, the
+  dads-and-lads and dads-and-daughters groups, the sofa story, the whole About
+  section. Those all stay, so the page now addresses anyone in the headline and
+  speaks to dads everywhere else. That is a workable split, not a contradiction,
+  but it is a split.
+- "Be there" meant being present as a father. "Stay there" reads as staying
+  *able to keep up* — fitness rather than fatherhood, and a smaller claim.
+- "Keep up" no longer has an object. Under "dads" it was understood as keeping
+  up with your kids; under "those" the reader supplies it themselves. The lead
+  immediately below still says kids, so the gap closes in about two seconds, but
+  it is open for those two seconds.
+
+If the worry behind the change was that "dads" turned away non-dads who would
+still book him, the cheaper fix was a line in **What I offer** saying he trains
+anyone. That remains available and is not mutually exclusive with this.
+
+**The headline is six strings, not one.** The `h1`, `meta description`,
+`og:description`, `og:image:alt` and the JSON-LD `description` in `index.html`,
+and the `h1` in `og-source.html` — which means `img/og.png` has to be
+regenerated. All six moved together on 3 Dec 2026 and must keep doing so.
+
+**Not re-decided:** `PRODUCT.md`'s stated audience still reads dads first, and
+the direction contract's STORY line still names a dad on a sofa. Neither was
+part of this change. If the intent was to widen the *audience* rather than just
+the address, those are the next things to settle, and they need Nick.
+
 ---
 
 ## 3. Testimonials — BLOCKER CLEARED 28 Oct 2026

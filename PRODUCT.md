@@ -26,7 +26,16 @@ the cost of that first message.
 This narrowed on 2026-08-19 at the user's direction, from the broader "people who
 feel gyms are not for them". The earlier audience is still served by the same
 page — the tone and the ME paragraph both still land for beginners and returners
-— but the headline, the story and the group offers now name dads explicitly.
+— but the story and the group offers name dads explicitly.
+
+**The headline no longer does, as of 2026-12-03**, at the user's direction: it
+reads "Personal training for those who want to keep up, and stay there". The
+audience above was not re-decided and still stands — dads remain who this page
+is for and who the rest of its copy names. What changed is only who the first
+line *addresses*, which is now anyone. `CONTENT.md` §2 carries the reasoning and
+the recommendation that was made against it. If the intent was to widen the
+audience itself rather than the address, that is still an open decision and
+needs Nick, not an inference drawn from this line.
 
 Secondary: their kids, via the dads-and-lads and dads-and-daughters groups; and
 general 1-2-1 clients with ordinary fitness goals who are choosing a trainer in
