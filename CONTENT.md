@@ -285,9 +285,10 @@ yellow; that colour belongs to the two `.action` links alone.
   real request, not an oversight — it costs the height.
 - ~~Point the site at its real domain.~~ **Done, 3 Dec 2026**: nickpt.com,
   confirmed by the client. Canonical, `og:url`, `og:image` and every URL in the
-  JSON-LD are absolute and point at `https://nickpt.com/`. One thing is still
-  outside the repo: if `www.nickpt.com` is served as well as the apex, it has to
-  301 to the apex, which is a Vercel domain setting.
+  JSON-LD are absolute and point at `https://nickpt.com/`. The one piece outside
+  the repo is done too: `www.nickpt.com` 308s to the apex, set on Vercel the
+  same day. It pointed the other way for a few hours first, which made the page
+  canonicalise to a URL that redirected away from itself.
 - ~~Add a real favicon.~~ **Done, 3 Dec 2026**: `img/icon.png`, the pack's own
   square icon (the N over its plate-yellow block above the three session
   squares) on a paper ground, wired as both `icon` and `apple-touch-icon`.

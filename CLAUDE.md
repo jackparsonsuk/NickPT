@@ -207,10 +207,19 @@ and `og:image` that were held back until it existed all went in together. Every
 URL in the head and in the JSON-LD is **absolute**: a scraper resolves these
 against nothing, so a relative path is a path to nowhere.
 
-- **One canonical, one host.** `https://nickpt.com/` with the trailing slash. If
-  `www.nickpt.com` is ever served too it must 301 to the apex rather than answer
-  on its own — that redirect is set on Vercel, not in the markup, and it is the
-  one piece of this that lives outside the repo.
+- **One canonical, one host.** `https://nickpt.com/` with the trailing slash.
+  Confirmed live on 3 Dec 2026: the apex serves 200 and `www.nickpt.com` 308s to
+  it. It was briefly the other way round — the apex redirected to www while the
+  markup canonicalised to the apex, so the page named an official URL that
+  redirected away from itself. If the direction is ever flipped again, the
+  markup has to flip with it: a canonical must name a URL that answers 200.
+  The redirect is a Vercel domain setting, not a repo change, and is the one
+  piece of this that lives outside the repo.
+- **`nick-pt.vercel.app` also serves production and carries no
+  `X-Robots-Tag: noindex`**, so it is indexable. The canonical is the only thing
+  keeping it from being indexed as a duplicate of the real domain. That is
+  another reason the canonical must point at a host that answers rather than one
+  that redirects.
 - **The share card is the point.** The site converts through a link pasted into
   WhatsApp. `img/og.png` is 1200x630, built by `og-source.html` from the page's
   own tokens, faces and headline so it cannot drift into claiming something the

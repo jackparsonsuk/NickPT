@@ -112,8 +112,9 @@ so the site has to read as his, not as a Thrive sub-page.
 - **The domain is nickpt.com**, confirmed by the client on **3 Dec 2026**, which
   closes the question of whether Nick wanted his own domain. The site is
   canonicalised to `https://nickpt.com/` and every absolute URL in the head and
-  the structured data points there. If `www.nickpt.com` is also served it must
-  301 to the apex; that is a Vercel setting, not a repo change. His email
+  the structured data points there. `www.nickpt.com` 308s to the apex, which the
+  client set on Vercel on 3 Dec 2026; that is a Vercel setting, not a repo
+  change. His email
   (nickptexeter@gmail.com) is settled and unchanged — the domain does not yet
   carry a mailbox, and the page does not pretend it does.
 - **The logo and the trading name are settled.** Nick supplied a logo pack and a

@@ -15,10 +15,12 @@
      that were held back until it existed all go in together. Absolute URLs
      throughout: a scraper resolves these against nothing, so a relative path
      here is a path to nowhere on every platform that matters.
-     If www.nickpt.com is ever served as well as the apex, it must 301 to the
-     apex rather than answer on its own — this tag names one of the two, and two
-     hosts answering the same page is the duplicate-content case it exists to
-     prevent. That redirect is set on the host, not here. -->
+     www.nickpt.com 308s here rather than answering on its own, which is the
+     arrangement this tag needs: a canonical must name a URL that returns 200,
+     and for a few hours it did not — the apex redirected to www while this said
+     the apex was canonical, so the page named an official URL that redirected
+     away from itself. If that direction is ever flipped on the host, flip this
+     with it. The redirect is a Vercel setting, not a repo change. -->
 <link rel="canonical" href="https://nickpt.com/">
 <meta property="og:url" content="https://nickpt.com/">
 <meta property="og:site_name" content="Nick Davies Personal Training">
