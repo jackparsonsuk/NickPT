@@ -1,0 +1,11 @@
+# Nick Davies Personal Training — nickpt.com
+# One page, nothing private, nothing to hold back.
+
+User-agent: *
+Allow: /
+
+# Not a page of the site: the source the share card is rendered from. It is
+# noindex in its own markup too; this is the belt to that pair of braces.
+Disallow: /og-source.html
+
+Sitemap: https://nickpt.com/sitemap.xml

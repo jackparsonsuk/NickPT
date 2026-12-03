@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  One URL, because there is one page. The in-page anchors (#nick, #offer,
+  #prices, #thrive, #words, #contact) are deliberately not listed: they are the
+  same document, and a sitemap that claims six URLs where one exists invites a
+  crawler to treat five of them as duplicates of the sixth.
+
+  lastmod is hand-maintained. Update it when the page's content changes, not
+  when a comment or a stylesheet does.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://nickpt.com/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

@@ -4,23 +4,113 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nick Davies — Personal Training, Exeter &amp; the South West</title>
-<meta name="description" content="Personal training in Exeter and the South West for dads who want to keep up with their kids and be there for them. One-to-one sessions, dads and lads groups, gym confidence classes and online coaching with Nick Davies.">
+<meta name="description" content="Personal training in Exeter and the South West for dads who want to keep up with their kids and be there for them. One-to-one sessions from £35, dads and lads groups, and online coaching from £90 a month with Nick Davies.">
 <meta name="theme-color" content="#141B22">
 <!-- The icon from Nick's Nov 2026 logo pack, as supplied: the N device over its
      plate-yellow block, with the three session squares beneath. On paper ground
      so it holds up against both a light and a dark browser chrome. -->
 <link rel="icon" href="img/icon.png" sizes="any">
 <link rel="apple-touch-icon" href="img/icon.png">
-<!-- No rel=canonical until a real domain exists: a wrong canonical is worse than
-     none, and a placeholder one hands the site to somebody else's domain.
-     Add og:url and og:image at the same time. -->
+<!-- The domain is real as of 3 Dec 2026, so the canonical, og:url and og:image
+     that were held back until it existed all go in together. Absolute URLs
+     throughout: a scraper resolves these against nothing, so a relative path
+     here is a path to nowhere on every platform that matters.
+     If www.nickpt.com is ever served as well as the apex, it must 301 to the
+     apex rather than answer on its own — this tag names one of the two, and two
+     hosts answering the same page is the duplicate-content case it exists to
+     prevent. That redirect is set on the host, not here. -->
+<link rel="canonical" href="https://nickpt.com/">
+<meta property="og:url" content="https://nickpt.com/">
+<meta property="og:site_name" content="Nick Davies Personal Training">
+<meta property="og:locale" content="en_GB">
 <meta property="og:title" content="Nick Davies — Personal Training, Exeter &amp; the South West">
 <meta property="og:description" content="Personal training in Exeter and the South West for dads who want to keep up, and be there.">
 <meta property="og:type" content="website">
+<!-- 1200x630, built by og-source.html from the page's own tokens and its own
+     headline. The whole site converts through a link pasted into WhatsApp, and
+     without this it renders as a bare grey card. -->
+<meta property="og:image" content="https://nickpt.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Nick Davies Personal Training — personal training for dads who want to keep up, and be there. Exeter and the South West.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<!--
+  Structured data. Every value here is already published in the page's own
+  markup; nothing is asserted that a reader cannot see.
+
+  Three deliberate omissions, each of which a generator would have filled in:
+
+  1. No postalAddress. Nick has no premises. He trains at Thrive Collective, at
+     T60 at Seale Hayne and at private gyms by arrangement, and none of those
+     addresses is his to claim as a business location — Thrive's in particular
+     belongs to Thrive. areaServed carries the geography instead, which is what
+     is actually true of a service-area business.
+  2. No makesOffer and no itemised prices, only a priceRange band. The prices
+     are real and on the page, and they move — they moved on 3 Dec 2026. This
+     site exists so Nick can edit his own copy forever, and a second copy of
+     every price in a script tag is a second place for him to forget. The band
+     is stable; the figures live in one place, in the markup.
+  3. No hasCredential, and jobTitle names the role rather than a qualification.
+     The PT qualification is in progress, not held. The page is careful about
+     that distinction and the structured data has to be at least as careful,
+     because this is the copy that gets read by machines and repeated.
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://nickpt.com/#business",
+      "name": "Nick Davies Personal Training",
+      "url": "https://nickpt.com/",
+      "description": "Personal training in Exeter and the South West for dads who want to keep up with their kids and be there for them.",
+      "logo": "https://nickpt.com/img/icon.png",
+      "image": "https://nickpt.com/img/og.png",
+      "telephone": "+44 7812 055812",
+      "email": "nickptexeter@gmail.com",
+      "priceRange": "££",
+      "currenciesAccepted": "GBP",
+      "areaServed": [
+        { "@type": "City", "name": "Exeter" },
+        { "@type": "AdministrativeArea", "name": "Devon" },
+        { "@type": "AdministrativeArea", "name": "South West England" }
+      ],
+      "founder": { "@id": "https://nickpt.com/#nick" },
+      "provider": { "@id": "https://nickpt.com/#nick" },
+      "sameAs": ["https://www.instagram.com/nick_pt_exeter"]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://nickpt.com/#nick",
+      "name": "Nick Davies",
+      "jobTitle": "Personal trainer",
+      "description": "Personal trainer in Exeter, co-founder of Thrive Collective, and a dad of three.",
+      "url": "https://nickpt.com/",
+      "image": "https://nickpt.com/img/og.png",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Thrive Collective",
+        "url": "https://www.thrivecollectiveexeter.co.uk/"
+      },
+      "sameAs": ["https://www.instagram.com/nick_pt_exeter"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://nickpt.com/#website",
+      "url": "https://nickpt.com/",
+      "name": "Nick Davies Personal Training",
+      "inLanguage": "en-GB",
+      "publisher": { "@id": "https://nickpt.com/#business" }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <!--
@@ -203,14 +293,6 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
               <rect class="tick-box" x="1" y="1" width="22" height="22"/>
               <path class="tick-mark" d="M6 12.5l4 4 8-8"/>
             </svg>
-            <div><h3>Gym confidence classes.</h3>
-            <p>To build experience and knowledge in how to safely use equipment, set up a routine, and work confidently with whatever's available to you. Available from November.</p></div>
-          </li>
-          <li>
-            <svg class="tick" viewBox="0 0 24 24" aria-hidden="true">
-              <rect class="tick-box" x="1" y="1" width="22" height="22"/>
-              <path class="tick-mark" d="M6 12.5l4 4 8-8"/>
-            </svg>
             <div><h3>Online coaching programmes.</h3>
             <p>Or standalone accountability check-ins if you're already a confident gym goer and just need someone keeping you on track, without the rest of the fuss.</p></div>
           </li>
@@ -227,24 +309,28 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       </div>
       <div class="law-body">
         <h2 id="christmas-h">Christmas present offer</h2>
+        <p class="lead">Book a block before 6 December and the extra sessions are on me.</p>
         <ul class="figs">
           <!-- The signature device, counting something real: one square per
-               session bought. Decorative here only in the sense that the count
-               is already written out beneath it, so it is hidden from the
-               reading order rather than repeated. -->
+               session in the block you buy. The free sessions are not squares —
+               the device counts what is counted in the figure beside it, and the
+               figure is the price of the block. Decorative here only in the
+               sense that the count is written out beneath it, so it is hidden
+               from the reading order rather than repeated. -->
           <li>
             <ul class="device" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ul>
-            <p class="figs-n">£150</p>
-            <p class="figs-t">6 sessions, around 30% off the standard rate.</p>
+            <p class="figs-n">£195</p>
+            <p class="figs-t">Six sessions at £32.50 each, plus a seventh free.</p>
           </li>
           <li>
             <ul class="device" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul>
-            <p class="figs-n">£225</p>
-            <p class="figs-t">10 sessions.</p>
+            <p class="figs-n">£300</p>
+            <p class="figs-t">Ten sessions at £30 each, plus two more free.</p>
           </li>
         </ul>
         <div class="act">
           <a class="action" href="https://wa.me/447812055812">Message Nick on WhatsApp</a>
+          <p class="act-note">There's a 12 days of Christmas giveaway running too — it's over on <a href="https://instagram.com/nick_pt_exeter" rel="me">Instagram</a>.</p>
         </div>
       </div>
     </div>
@@ -286,12 +372,16 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         <h2 id="prices-h">Prices</h2>
         <ul class="rows">
           <li>
-            <h3>Personal training sessions from £35</h3>
-            <p>With a discount when you book in blocks of six or more.</p>
+            <h3>Personal training sessions, £35</h3>
+            <p>Book a block and the rate comes down: £32.50 a session for six, £30 a session for ten.</p>
           </li>
           <li>
             <h3>Group sessions from £10 per person</h3>
             <p>Dads and lads and dads and daughters sessions are inclusive of both parties.</p>
+          </li>
+          <li>
+            <h3>Online coaching from £90 a month</h3>
+            <p>A personalised programme, weekly check-ins, and a dedicated training app.</p>
           </li>
         </ul>
         <p class="after-rows">Other arrangements are available on request. I'd always rather help someone into fitness than let cost get in the way of their journey, so do get in touch if you'd like to talk it through.</p>

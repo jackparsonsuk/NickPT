@@ -12,6 +12,11 @@ files, no dependencies, no build step, deployed to Vercel as a static site.
 index.html    markup, all copy, and the inline SVG pictogram sprite
 styles.css    the entire visual system
 app.js        two behaviours: the tick-stamp animation and the nav section-spy
+
+robots.txt    crawl rules; points at the sitemap
+sitemap.xml   one URL, because there is one page; lastmod is hand-maintained
+og-source.html  source the 1200x630 share card is rendered from — not a page
+img/og.png    the rendered share card
 ```
 
 ## Commands
@@ -26,6 +31,20 @@ There is no test suite, no linter and no package.json. Do not add a build step,
 a framework, or a dependency without being asked — the absence of a toolchain is
 a deliberate product decision recorded in `PRODUCT.md` under `## Stack`, so that
 Nick can edit his own copy forever.
+
+To regenerate the share card after editing `og-source.html` (serve first, then):
+
+```bash
+"/c/Program Files (x86)/Google/Chrome/Application/chrome.exe" --headless=new \
+  --disable-gpu --hide-scrollbars --virtual-time-budget=6000 \
+  --window-size=1200,630 --screenshot="E:\Git\NickPT\img\og.png" \
+  http://localhost:4321/og-source.html
+```
+
+`--window-size` is right here and wrong elsewhere: Chrome's 500px floor only
+bites below it, and the 1200x630 card needs an exact viewport capture rather
+than the full-page one `shot.mjs` takes — that returned 1200x900. Chrome also
+needs a Windows path for `--screenshot`; a `/e/...` path fails silently.
 
 To screenshot at real device metrics, use `node .impeccable/shot.mjs <url> <out.png> <width> [dpr] [mobile]`.
 Do **not** use `chrome --headless --screenshot --window-size` for narrow widths:
@@ -103,9 +122,22 @@ site must never paper over that.
   18 Aug message, the newer text wins: ME since he was seventeen (not "diagnosed
   2007"), the PT qualification **in progress and due by Christmas** (not a
   completed Level 3 Diploma), and no 35kg loss or half-marathon claim.
-- **Prices are now real** and on the page: £35 a session, blocks of six or more
-  discounted, groups from £10, and a Christmas offer of 6 for £150 / 10 for £225.
-  Do not adjust or extrapolate any of them.
+- **Prices are real and they move.** As supplied by Nick on **3 Dec 2026**:
+  £35 a session; £32.50 a session in a block of six (£195); £30 a session in a
+  block of ten (£300); groups from £10 a head; online coaching from £90 a month,
+  which includes a personalised programme, weekly check-ins and a dedicated
+  training app. The Christmas panel is now a **free-session offer closing
+  6 December** — a seventh session free with a six-block, two more with a ten —
+  and it replaced the earlier 6-for-£150 / 10-for-£225 offer, which the new block
+  rates contradicted. Do not adjust or extrapolate any of them, and do not
+  reinstate the £150/£225 figures.
+- **Prices live in the markup only.** The JSON-LD carries a `priceRange` band and
+  deliberately no `makesOffer`, so there is exactly one place to edit a number.
+  Keep it that way: this site exists so Nick can edit his own copy forever, and a
+  second copy of every price in a script tag is a second place to forget.
+- The **12 days of Christmas giveaway** is on Instagram and the page only points
+  at it. Nick supplied no prizes, dates or entry mechanism, so the page states
+  none — if it ever does, they need to come from him.
 - **The page is positioned for dads** who want to keep up with their kids and be
   there for them. That narrowing was the user's explicit direction on 19 Aug 2026.
 - **His story is credential, not product.** The ME and the sofa establish why he
@@ -167,6 +199,31 @@ Nick's brief permits more yellow than this build uses — a yellow square before
 the wordmark, yellow accents inside the icons, a yellow header on a price block.
 Holding it to three objects is a judgement about where the accent is worth most,
 not a finding, and it is his to overturn.
+
+## SEO
+
+The domain is **nickpt.com**, confirmed 3 Dec 2026, and the canonical, `og:url`
+and `og:image` that were held back until it existed all went in together. Every
+URL in the head and in the JSON-LD is **absolute**: a scraper resolves these
+against nothing, so a relative path is a path to nowhere.
+
+- **One canonical, one host.** `https://nickpt.com/` with the trailing slash. If
+  `www.nickpt.com` is ever served too it must 301 to the apex rather than answer
+  on its own — that redirect is set on Vercel, not in the markup, and it is the
+  one piece of this that lives outside the repo.
+- **The share card is the point.** The site converts through a link pasted into
+  WhatsApp. `img/og.png` is 1200x630, built by `og-source.html` from the page's
+  own tokens, faces and headline so it cannot drift into claiming something the
+  page does not. Regenerate it, do not hand-edit it.
+- **The JSON-LD asserts nothing the page does not show**, and omits three things
+  a generator would have filled in: no `postalAddress` (Nick has no premises —
+  Thrive's address is Thrive's), no `makesOffer` or itemised prices (one place
+  for a number), and no `hasCredential`, with `jobTitle` naming the role rather
+  than a qualification he has not yet completed. Keep all three omissions.
+- `og-source.html` is not a page of the site: `noindex` in its own markup,
+  `Disallow`ed in `robots.txt`, and absent from `sitemap.xml`.
+- `sitemap.xml` lists the one URL. Do not add the in-page anchors — they are the
+  same document, and six URLs where one exists invites five duplicates.
 
 ## Accessibility
 

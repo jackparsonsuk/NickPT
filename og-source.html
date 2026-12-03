@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>OG card source — not a page of the site</title>
+<!--
+  SOURCE FILE for img/og.png. Not linked from anywhere, not in sitemap.xml,
+  noindex here and Disallowed in robots.txt. It exists so the share card is
+  reproducible rather than a mystery raster: the card is built from the page's
+  own tokens, the page's own faces and the page's own h1, so it cannot drift
+  into saying something the site does not.
+
+  Regenerate after any change here:
+    python -m http.server 4321
+    node .impeccable/shot.mjs http://localhost:4321/og-source.html img/og.png 1200
+
+  1200x630 is the size every scraper crops to 1.91:1 without loss, and the size
+  WhatsApp needs for a large card rather than a thumbnail — which matters more
+  here than anywhere, because a pasted WhatsApp link is how this site converts.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* The five brand colours, repeated rather than imported: this file must render
+     identically if styles.css is refactored under it. */
+  :root {
+    --ink: #141B22;
+    --paper: #ECEDE9;
+    --grey: #7A8C99;
+    --signal: #F2B705;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    width: 1200px; height: 630px;
+    margin: 0; padding: 0; overflow: hidden;
+  }
+  body {
+    background: var(--ink);
+    color: var(--paper);
+    /* Flat overprint only. No shadow, no gradient — the contract bans both, and
+       a share card is not an exception to it. */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 64px 72px;
+    font-family: "Inter", system-ui, sans-serif;
+  }
+  .mark {
+    display: block;
+    width: 400px;
+    /* Same crop as the masthead: the file's vertical clear space taken off so
+       the lockup sits on the card's own grid rather than inside a blank box. */
+    height: 108px;
+    object-fit: cover;
+  }
+  h1 {
+    font-family: "Oswald", "Arial Narrow", sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.005em;
+    font-size: 84px;
+    line-height: 0.98;
+    margin: 0;
+    max-width: 1010px;
+  }
+  /* The headline stop — one of the three objects that may wear plate yellow,
+     and the same object it is on the page. */
+  .stop {
+    display: inline-block;
+    width: 22px; height: 22px;
+    background: var(--signal);
+    margin-left: 10px;
+    vertical-align: baseline;
+  }
+  .foot {
+    font-family: "Oswald", "Arial Narrow", sans-serif;
+    font-weight: 500;
+    font-size: 27px;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    /* Grey on a dark ground only — it is 2.96:1 on paper and fails AA there. */
+    color: var(--grey);
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+  <img class="mark" src="img/logo-reversed.svg" alt="Nick Davies Personal Training">
+  <h1>Personal training for dads who want to keep up, and be&nbsp;there<span class="stop"></span></h1>
+  <p class="foot">Exeter &amp; the South West · nickpt.com</p>
+</body>
+</html>

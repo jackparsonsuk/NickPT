@@ -101,13 +101,21 @@ so the site has to read as his, not as a Thrive sub-page.
 - Whether the dads-and-lads and dads-and-daughters groups have enough interest to
   run at all — the copy asks readers to say so, which means the page is doing
   demand discovery, not selling a scheduled class.
-- Whether Nick wants his own domain. His own email (nickptexeter@gmail.com) is
-  now settled, which resolves the earlier open question.
+- Whether the 12 days of Christmas giveaway should live on the site rather than
+  only on Instagram. Nick has supplied no prizes, dates or entry mechanism, so
+  the page points at Instagram and states none.
 - Thrive's team page listing for Nick ("Co-Founder & Client") is Thrive's call,
   not this site's.
 
 ## Brand Commitments
 
+- **The domain is nickpt.com**, confirmed by the client on **3 Dec 2026**, which
+  closes the question of whether Nick wanted his own domain. The site is
+  canonicalised to `https://nickpt.com/` and every absolute URL in the head and
+  the structured data points there. If `www.nickpt.com` is also served it must
+  301 to the apex; that is a Vercel setting, not a repo change. His email
+  (nickptexeter@gmail.com) is settled and unchanged — the domain does not yet
+  carry a mailbox, and the page does not pretend it does.
 - **The logo and the trading name are settled.** Nick supplied a logo pack and a
   two-page guide on **3 Dec 2026**, marked "Logo D, approved November 2026". The
   trading name it fixes is **Nick Davies Personal Training**, which closes the

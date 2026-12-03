@@ -162,27 +162,41 @@ All live and correct as of 19 Aug 2026:
 
 ## 6. Prices and the Christmas offer
 
-Now on the page as supplied:
+**Rewritten 3 Dec 2026** from a price list Nick supplied that same day. Now on
+the page as supplied:
 
-- Personal training from **£35**, discounted in blocks of six or more
+- Personal training **£35** a session
+- **£32.50** a session in a block of six (**£195**)
+- **£30** a session in a block of ten (**£300**)
 - Group sessions from **£10** per person, inclusive of both parties for
   dads-and-lads and dads-and-daughters
-- Christmas offer: **6 sessions £150** (stated as around 30% off) and
-  **10 sessions £225**
+- Online coaching from **£90 a month**, including a personalised programme,
+  weekly check-ins and a dedicated training app
+- Christmas offer: book a block **before 6 December** and get a seventh session
+  free with a six, or two more free with a ten
 
-Two things to check:
+**The previous Christmas offer is gone, and was replaced rather than kept.** It
+read 6 sessions £150 / 10 sessions £225 — cheaper per session than the new block
+rates, so the two could not both be live. The client confirmed on 3 Dec 2026
+that the new list wins. Do not reinstate £150 or £225.
 
-- **Is the £150 offer really ~30% off?** Six sessions at the £35 standard rate is
-  £210, so £150 is about 29% off. The claim holds against £35 — but it stops
-  holding if the standard rate moves, and "around 30% off" is a price claim in
-  advertising terms. Revisit it if £35 changes.
-- **Does the block discount stack with the Christmas offer, or are they the same
-  thing?** The Prices section promises "a discount when you book in blocks of six
-  or more", and the Christmas offer is six sessions at a discount. A reader can
-  reasonably read those as two separate reductions. Worth one clarifying line.
-- **The offer has an expiry nobody has stated.** The `#christmas` section will
-  read as stale in January. It is built as a self-contained petrol panel with no
-  nav link precisely so it can be deleted in one cut. Decide the end date.
+That also closes the three questions this section used to carry: the "around 30%
+off" claim is gone with the panel that made it; the block discount and the
+Christmas offer are now plainly distinct (the blocks are a rate, the offer is
+free sessions on top); and the offer finally has the stated end date it lacked.
+
+Still open:
+
+- **The free-session offer closes 6 December 2026, and nothing removes it.** The
+  `#christmas` panel is a self-contained ink panel with no nav link precisely so
+  it can be cut in one go. After the 6th it is false, not merely stale. Cut it.
+- **The 12 days of Christmas giveaway** is mentioned on the page as a pointer to
+  Instagram and nothing more — Nick supplied no prizes, dates or entry
+  mechanism. If it should be a real panel, those have to come from him.
+- **"I'll complete by Christmas"** in the About section is a date that lands in
+  about three weeks and then reads as either done or missed. Nick shifted the
+  gym-confidence classes' November date before removing them entirely; this one
+  he has not been asked about. Worth confirming.
 
 Still undecided, and deliberately absent from the page: session length,
 availability, opening hours at either venue, and how the dads-and-lads and
@@ -269,14 +283,26 @@ yellow; that colour belongs to the two `.action` links alone.
   second row and cost the sticky bar 40px on every screen. The title, the hero
   and the foot all still say it. If Nick wants it back in the bar, that is a
   real request, not an oversight — it costs the height.
-- Point the site at its real domain.
+- ~~Point the site at its real domain.~~ **Done, 3 Dec 2026**: nickpt.com,
+  confirmed by the client. Canonical, `og:url`, `og:image` and every URL in the
+  JSON-LD are absolute and point at `https://nickpt.com/`. One thing is still
+  outside the repo: if `www.nickpt.com` is served as well as the apex, it has to
+  301 to the apex, which is a Vercel domain setting.
 - ~~Add a real favicon.~~ **Done, 3 Dec 2026**: `img/icon.png`, the pack's own
   square icon (the N over its plate-yellow block above the three session
   squares) on a paper ground, wired as both `icon` and `apple-touch-icon`.
-- Add an OG share image, 1200x630, and `og:url`. The whole site converts through
-  a link pasted into WhatsApp, and with no image that renders as a bare grey card.
-- There is deliberately **no** `rel=canonical` tag. Add a self-referential one only
-  once the real domain exists; a wrong canonical is worse than none.
+- ~~Add an OG share image, 1200x630, and `og:url`.~~ **Done, 3 Dec 2026.**
+  `img/og.png`, rendered from `og-source.html` — the page's own ink ground, its
+  own two faces, its own h1 and its own yellow stop, so the card cannot come to
+  say something the site does not. It is not a page: `noindex` in its own head,
+  `Disallow`ed in `robots.txt`, absent from `sitemap.xml`. Regenerate rather
+  than hand-edit; the command is in `CLAUDE.md` under `## Commands`.
+- ~~There is deliberately **no** `rel=canonical` tag.~~ **Added 3 Dec 2026**, now
+  that the real domain exists: `https://nickpt.com/`, self-referential.
+- Also added 3 Dec 2026: `robots.txt`, `sitemap.xml`, a Twitter large-summary
+  card, and JSON-LD for the business, Nick and the site. The structured data
+  claims no address, no itemised prices and no credential — see `## SEO` in
+  `CLAUDE.md` for why each omission is deliberate rather than missing.
 - Decide whether the site needs a privacy note. It sets no cookies and runs no
   analytics as built, so probably not — but fonts currently load from Google's
   CDN, which does expose visitor IPs to Google. Self-hosting the two font files
