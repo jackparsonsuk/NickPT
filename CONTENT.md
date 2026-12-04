@@ -281,6 +281,15 @@ Also: Tom's biography ends "or myself with my own weight loss journey", which is
 Nick's voice inside a paragraph about Tom. It reads correctly on the page because
 the whole section is written in the first person, but check he is happy with it.
 
+**Tom lost the "Lead" — 4 Dec 2026.** His role line read *"Co-Founder & Lead
+Personal Trainer"*. The client asked for the title off, then confirmed the
+wording he wanted: it now reads **"Co-Founder & Personal Trainer"**, identical
+to Mark's. So what went is the rank alone — a rank is the one claim in these
+four paragraphs that can go stale without anybody editing the page — and the
+trainer role stays, which keeps the two co-founders parallel on the page. His
+paragraph still says he is a Level 3 qualified Personal Trainer with pre- and
+post-natal specialisms, so no credential moved either way.
+
 ---
 
 ## 8. The web design credit — details needed
