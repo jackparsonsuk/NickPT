@@ -1,7 +1,7 @@
 ---
 name: Nick Davies — Personal Trainer, Exeter
 description: A trainer's page in the register of a public-health notice — ink fields on paper, plate yellow as punctuation, flat overprint only.
-brand: Nick's own brand brief, Aug 2026. Provisional — the logo and the trading name are still undecided.
+brand: Nick's own brand brief, Aug 2026, with the Logo D pack and guide of Nov 2026 — the trading name is settled as Nick Davies Personal Training.
 colors:
   ink: "#141B22"
   steel: "#2E4756"
@@ -160,6 +160,24 @@ components:
     typography: "{typography.note}"
     rounded: "{rounded.none}"
     padding: "12px 16px"
+  photo-figure:
+    captionColor: "{colors.steel}"
+    captionTypography: "{typography.note}"
+    rounded: "{rounded.none}"
+    marginTop: "32px"
+    captionGap: "8px"
+  face-thumbnail:
+    width: "96px"
+    height: "96px"
+    objectFit: "cover"
+    rounded: "{rounded.none}"
+  face-thumbnail-narrow:
+    width: "68px"
+    height: "68px"
+  gallery-slot:
+    columns: 2
+    gap: "24px"
+    rounded: "{rounded.none}"
 ---
 
 # Design System: Nick Davies — Personal Trainer, Exeter
@@ -177,13 +195,25 @@ components:
 > this document that survives from the earlier petrol/Archivo build has been
 > rewritten rather than layered over, so there is one record, not two.
 
+> **Photography, 4 Dec 2026.** This page had none. It now carries **sixteen
+> photographs**, at the client's direction, and they overturn two clauses of
+> the direction contract rather than fitting inside them — see the thesis
+> paragraph below, which has been amended rather than quietly reworded, and
+> `CONTENT.md` §4 for the decision behind each file. Nothing else moved: the
+> palette, the type ramp, the layout law and the flat-overprint contract are
+> untouched, and a photograph is placed, sized and captioned by the same rules
+> as every other block. Eight of the sixteen are mapped to the page's own
+> ink-to-paper ramp at export, so they overprint flat rather than arriving as
+> full-colour inserts. **The photographs also ended the placeholders**: there
+> is no longer a single `data-draft` or `data-slot` on the page.
+
 **Creative North Star: "The Public Notice"**
 
-This is a trainer's page written in the register of a public-health notice, not a gym advert. It refuses the arms-folded trainer hero and the cream-and-serif wellness page with equal firmness, because both are advertising and this is information. The visitor arrives already half-convinced that fitness is not for them; the page answers plain questions plainly and asks for one message. Every visual decision serves that reading and nothing else.
+This is a trainer's page written in the register of a public-health notice, not a gym advert. It refuses the cream-and-serif wellness page outright. It refused the arms-folded trainer hero too, in exactly those words, until **4 Dec 2026** — when the client asked for a forward-facing photograph of himself above the fold and the page got one, arms folded. That is recorded here rather than smoothed away, because a thesis edited to match whatever shipped stops being able to rule anything out. What stands unchanged is the rest of it: the visitor arrives already half-convinced that fitness is not for them; the page answers plain questions plainly and asks for one message. Every other visual decision still serves that reading, and the hero was made to serve it as far as it could — duotoned to the page's own ramp so the yellow action beside it is still the only bright thing in the frame.
 
 The material is printed matter: flat ink fields overprinted on paper, hard rules, no depth of any kind. There is no shadow, no gradient, no rounded corner and no blur anywhere in the stylesheet — verified, not aspirational. Depth comes from the ground a block sits on, and separation comes from a ruled line. The page is dense with text and generous with air around it, and it is deliberately quiet everywhere except where the plate yellow lands: three message links, sixteen session squares and one full stop, in a page ten thousand pixels long.
 
-Structure is a single layout law repeated nine times: a margin index column carrying an authored mark, and a body column carrying the heading and its answer, meeting on one continuous seam that runs the full height of the page. The marks are drawn, not licensed — nine stroked symbols on a 24-unit grid in Nick's own icon grammar, redrawn as SVG rather than dropped in as his PNGs so that each one inverts on an ink panel and stays sharp at any size. There is one page, no component library, and no photography; where content is missing it says so in a dashed grey box rather than pretending.
+Structure is a single layout law repeated nine times: a margin index column carrying an authored mark, and a body column carrying the heading and its answer, meeting on one continuous seam that runs the full height of the page. The marks are drawn, not licensed — nine stroked symbols on a 24-unit grid in Nick's own icon grammar, redrawn as SVG rather than dropped in as his PNGs so that each one inverts on an ink panel and stays sharp at any size. There is one page and no component library. There is now photography, where the build shipped with none: sixteen photographs added 4 Dec 2026, each placed in a body column by the same law as the text. Where content is missing the page says so in a dashed grey box rather than pretending — though as of 4 Dec 2026 nothing is missing, and no dashed box currently ships.
 
 **Key Characteristics:**
 - Flat overprint only — no shadow, no gradient, no radius, anywhere
@@ -192,7 +222,8 @@ Structure is a single layout law repeated nine times: a margin index column carr
 - One index-plus-body seam governing all nine sections
 - Authored marks on a 24-unit grid, even 2-unit stroke, square corners and ends
 - Motion is ornament; every animated element has a complete static reading
-- Placeholders are visibly, honestly marked and must not ship
+- Photographs are placed by the layout law and captioned, never bled, floated or framed; the place is duotoned to the ink ramp, people are in colour
+- Placeholders are visibly, honestly marked and must not ship — there are none on the page as of 4 Dec 2026
 
 ## Colors
 
@@ -216,11 +247,13 @@ tints are derived from those five rather than added to them.
 
 **The Yellow-Is-Punctuation Rule.** Plate yellow may be worn by three things and no others: `.action`, `.device li`, and `.stop`. Not a heading, not an underline, not a mark, not a focus ring, not the skip link — the skip link is deliberately paper for this reason, and the comment saying so is in the stylesheet. `::selection` is the one cited exception, themed from the palette under the craft floor's browser-surfaces requirement, and it does not generalise. Verify with: every element whose computed `background-color`, `color`, `fill` or `stroke` is `rgb(242, 183, 5)` is an `.action`, a `.device li`, or the `.stop`. At the time of writing that is 3, 16 and 1.
 
-**The Real-Count Rule.** The signature device — a row of small squares — may only appear where the squares stand for something countable and real. In the Christmas block that is one square per session bought: six for £150, ten for £225. If there is nothing to count, the device does not go on the page. This is the brief's own rule for the motif and it is the reason the device appears once rather than as a texture.
+**The Real-Count Rule.** The signature device — a row of small squares — may only appear where the squares stand for something countable and real. In the Christmas block that is one square per session bought: six squares over the six-session block, ten over the ten. (It read "six for £150, ten for £225" until 4 Dec 2026 — those figures were withdrawn with the earlier Christmas offer and must not come back; the device counts sessions, and the money beside it lives in the markup.) If there is nothing to count, the device does not go on the page. This is the brief's own rule for the motif and it is the reason the device appears once rather than as a texture.
 
 **The Grey-On-Dark Rule.** Grey is 2.96:1 on paper and fails AA outright there, so it never carries text on a light ground. Secondary copy on paper is Steel, which is 8.3:1. This is the one place the build narrows the brief rather than following it, and it matters here more than most pages: the stated audience includes people with long-term health conditions.
 
 **The Three Grounds Rule.** A block sits on ink, on paper, or on paper 2. There is no fourth ground and no tinted card floating on top of one. Contrast between adjacent light sections is achieved by alternating the two papers, never by a border, a shadow or a container.
+
+**The Place And People Rule.** Photographs of the place — the gym, the room, the kit — are duotoned to the ink-to-paper ramp at export. That is where Thrive Collective's `#FF5A00` lives in bulk, and in colour it would carry Thrive's identity onto a page whose whole brand instruction is to look deliberately unlike it. Photographs of people are in colour: the argument above is about orange walls, not faces, and a page of monochrome portraits works directly against the warmth the photographs were asked for. **The hero is the one deliberate exception** — it is the only photograph on an ink ground, inches from the plate-yellow action, in the viewport that has to convert somebody, and the client chose the duotone with both versions in front of him. Three files are currently on the wrong side of this rule through no decision: `nick-portrait`, `between-sets` and `training` are all photographs of Nick and all still duotone, because the mapping is baked in at export and the colour originals have not come back from him. Nick is the only person on his own site not in colour, and that is a missing file, not a choice.
 
 ## Typography
 
@@ -277,9 +310,11 @@ All headings carry `text-wrap: balance` and a `ch` cap, so a heading never leave
 
 ### Named Rules
 
-**The One Seam Rule.** Every section is an index column plus a body column meeting on one seam. Six sections, one law, no exceptions — a full-bleed panel and a text sheet obey it identically. Any new section adopts `.law` or it does not belong on this page.
+**The One Seam Rule.** Every section is an index column plus a body column meeting on one seam. Nine sections, one law, no exceptions — a full-bleed panel and a text sheet obey it identically. Any new section adopts `.law` or it does not belong on this page.
 
 **The Eight-Unit Rule.** Type, marks, panels and gaps all resolve against one 8px modular grid. Sizes are `calc(var(--unit) * n)`; measures are stated in `ch`; nothing is nudged with an arbitrary pixel.
+
+**The Centred Figure Exception.** Everything on this page hangs off the body column's left edge. The three figures in `#nick` do not: they are centred in that column, captions with them, at the client's direction of 4 Dec 2026. It holds because the three frames are three different widths — 544px, 416px and 240px — so centred they taper, where left-aligned they read as three ragged starts under a paragraph that is itself flush left. The seam and the index column do not move, so the One Seam Rule is untouched. **The rule is scoped to `#nick` and must stay scoped**: an unscoped `.shot { margin-inline: auto }` would centre the hero and the Thrive group shot as well and turn a single exception into a second layout law. Below 640px the question does not arise — the pair and the portrait already fill the column edge to edge, and only the family photograph is narrow enough to move.
 
 ## Elevation & Depth
 
@@ -298,7 +333,7 @@ Depth is entirely tonal and linear. Layering is expressed by which of the three 
 
 ## Shapes
 
-**Everything is a rectangle with square corners.** There is not a single `border-radius` declaration in the stylesheet; `{rounded.none}` is the whole radius system. The action is a hard-cornered yellow block, the tick box is a hard-cornered square, placeholders are hard-cornered dashed rectangles, and the image slot is a hard-cornered 16:9 field.
+**Everything is a rectangle with square corners.** There is not a single `border-radius` declaration in the stylesheet; `{rounded.none}` is the whole radius system. The action is a hard-cornered yellow block, the tick box is a hard-cornered square, placeholders are hard-cornered dashed rectangles, and a photograph is a hard-cornered field with no border, frame or inset of any kind.
 
 **The marks** are the page's only drawn form language, and their grammar is Nick's own: the twelve icons in his brief are a 24-unit grid, an even 2-unit stroke, square corners and no rounding. Nine authored symbols follow it here — an adult-and-child pair, a list, a session grid, a location pin, a price tag, a house, two speech shapes and an arrow — living in an inline SVG sprite. They are drawn rather than dropped in as his PNGs, because a PNG cannot invert on an ink panel and does not stay sharp. The grammar is fixed and binding:
 - Stroked shapes on a 24-unit `viewBox`, aligned to that grid; `stroke-linecap` and `stroke-linejoin` both `square`, no rounding anywhere.
@@ -311,7 +346,7 @@ Depth is entirely tonal and linear. Layering is expressed by which of the three 
 
 **The session device** is the brand's signature motif: a flush row of 15px plate-yellow squares on a 5px gap, one square per session bought. It has no border and no fill state — a square is either there or it is not, because the count is the content.
 
-**Dashes mean unfinished.** A dashed border appears nowhere except on placeholder content. It is the page's one non-solid line and it carries meaning.
+**Dashes mean unfinished.** A dashed border appears nowhere except on placeholder content. It is the page's one non-solid line and it carries meaning. As of 4 Dec 2026 it appears nowhere at all: the photographs replaced the image slots and real quotes replaced the draft ones, so the three dashed rules in the stylesheet are currently unused. They are kept rather than orphaned by accident — the grammar has to exist for the next thing that is not ready.
 
 ### Named Rules
 
@@ -348,11 +383,71 @@ The lockup already reads "personal training", so no role line sits beside it. A 
 
 ### Notice Panel
 
-A full-bleed ink field, used for the opening section, the Christmas offer, and the closing section. On ink the mark inverts to paper via a single `color` declaration, because its default colour *is* the ground. It carries the layout law like every other section, with the seam rule in grey. Contains a heading, one short lead paragraph, the action, and nothing else. No photograph and no illustration ever appears inside one.
+A full-bleed ink field, used for the opening section, the Christmas offer, and the closing section. On ink the mark inverts to paper via a single `color` declaration, because its default colour *is* the ground. It carries the layout law like every other section, with the seam rule in grey. Contains a heading, one short lead paragraph and the action. **The opening panel also carries the hero photograph, as of 4 Dec 2026, and it is the only one that does** — the Christmas and contact panels hold text and action alone. That exception was the client's call against a written rule, and it is confined to `#start` by the markup rather than by a stylesheet rule, so adding a photograph to another notice panel takes nothing but carelessness.
 
 ### Section Sheet
 
 A light section on paper, with `.alt` swapping to paper 2. Index column: 3px ink rule, 48px ink mark, tracked uppercase Oswald label in steel. Body column: heading capped at 15ch, an intro paragraph in steel, then content at 68ch measure.
+
+### Photographs
+
+`.shot` — a `<figure>` holding one image and a caption. Added 4 Dec 2026 to a
+page that shipped without any. There is no frame, no border, no inset and no
+shadow: a photograph is a flat field like every other block, sitting in a body
+column under the same law as the text.
+
+- **Block margin** `32px` (`--unit` ×4) above and nothing below — the next
+  block brings its own top margin.
+- **Caption** in the note step: Inter `15px` / 600 / steel, `8px` under the
+  frame.
+- **Widths are capped per figure, each against its own source file**, so no
+  photograph is ever drawn past its native resolution on a 2x screen: hero
+  `240px`, family `240px`, About portrait `416px`, before/after pair `544px`,
+  Thrive group `608px`. A new photograph gets a cap derived from its file, not
+  from this list.
+- **Every image carries `width` and `height`** so the column reserves its space
+  before the bytes arrive. Everything below the fold is `loading="lazy"`; the
+  hero alone is `fetchpriority="high"` and never lazy.
+
+**Duotone is a colour decision, not a filter.** Eight of the sixteen files are
+mapped to the page's own `--ink`→`--paper` ramp at export and ship that way.
+The mapping is baked into the file, not applied in CSS, so it cannot be undone
+in the browser and a colour version cannot be recovered from what ships.
+Measured across the shipped images, the duotones hold their three channel means
+within `9.1` of one another with a cool cast; every colour file is between `27`
+and `96` apart, warm. The split is 8 / 8. See The Place And People Rule.
+
+**The before/after pair** is a two-column grid whose tracks are `833fr 625fr`
+— the two source frames' own pixel widths. Equal columns would draw the
+narrower frame taller and so scale Nick up in the second photograph, which is a
+claim the photographs themselves do not make. Proportional tracks draw both at
+one height and therefore one scale. It does not collapse to one column on a
+phone: two portrait frames side by side still compare, and one above the other
+is not a before and after at all.
+
+**In `#nick` the three figures are centred in their body column** —
+`margin-inline: auto`, captions centred with them. This is the only content on
+the page that leaves the body column's left edge. See The Centred Figure
+Exception.
+
+### The Gallery
+
+`.slots` — a fixed two-column grid at `24px` gap carrying six photographs of
+the gym at the foot of the testimonials section, images flush, no figure and no
+caption. It is the one place photographs are shown as a set rather than placed
+against text. The column count is fixed rather than `auto-fit`, which resolved
+to three in the body column and orphaned the last tile on a row of its own.
+
+### Face Thumbnails
+
+`.rows.faces` — a modifier on Ruled Rows, carrying the four Thrive biographies.
+Each row is a `96px` square photograph beside a name, a role line and a
+paragraph, on a `24px` column gap: `object-fit: cover`, square corners like
+everything else, and `alt=""` because the name is the very next thing a screen
+reader reaches. Below 640px the square drops to `68px` and shares the first row
+with the name and role while the biography spans the full width beneath —
+kept beside the text at phone width, it cost the biography a quarter of its
+column.
 
 ### Tick List
 
@@ -397,6 +492,8 @@ logo landed on 3 Dec 2026 and took the masthead slot with it:
 
 Every one carries a `data-draft` or `data-slot` hook. `CONTENT.md` holds the user's replacement list. These are build-state devices: when real content arrives, the dashed border leaves with the placeholder.
 
+**All three are gone as of 4 Dec 2026.** The photographs replaced the image slots and real quotes replaced the draft ones; the page now carries no `data-draft` and no `data-slot` at all. The rules above are kept because they are the grammar the next unfinished thing will need, and because `CONTENT.md` still lists content Nick owes — a photograph of a real session, and the consent pass on the four Thrive biographies. The CSS for all three is currently unused and should not be mistaken for dead code to tidy away.
+
 ### Target Size
 
 Tap targets are sized by **input device, not viewport width** — a large phone in landscape sits above the 640px breakpoint and is still a thumb, so `@media (pointer: coarse)` carries the rule and is deliberately placed *before* the width blocks so narrower rules still win. Nav and contact links are `24px` minimum everywhere (they were 23px and 22px, a one-pixel miss of WCAG 2.2 AA 2.5.8) and `44px` on any coarse pointer. The only links left under 24px are inline inside a sentence, which 2.5.8 exempts.
@@ -425,6 +522,9 @@ A 3px solid ink outline at 3px offset on every link and button, switching to pap
 - **Do** keep `scroll-padding-top` in step with the masthead height at every breakpoint and pointer type; there are three values, they are not interchangeable, and each is a number someone measured in a browser rather than worked out.
 - **Do** size tap targets from `pointer: coarse`, not from a width breakpoint.
 - **Do** reach for `.rows` before inventing a new list arrangement, and for an existing type step before adding one to the ramp.
+- **Do** give every new photograph a `width`, a `height`, a `max-width` capped to its own source file, and real alt text; lazy-load anything below the fold.
+- **Do** duotone a new photograph of the gym to the ink ramp before it ships, and measure the result against an existing duotone rather than trusting a recipe — the mapping is `autocontrast(cutoff=1)`, gamma `1.18`, then a per-channel LUT from ink to paper, and it is recorded in `CONTENT.md` §4.
+- **Do** strip EXIF from every shipped image. Two supplied files carried GPS, one of them house coordinates beside photographs of three identifiable children.
 
 ### Don't:
 - **Don't** put plate yellow on anything other than `.action`, `.device li` and `.stop` — not headings, underlines, marks, focus rings, hovers or the skip link. `::selection` is the one cited exception and it does not generalise.
@@ -439,7 +539,10 @@ A 3px solid ink outline at 3px offset on every link and button, switching to pap
 - **Don't** use dashed borders decoratively; a dash means the content is unfinished.
 - **Don't** add a floating or fixed call-to-action bar. The action appears three times in the flow, on the page's own grid line; a persistent CTA is advertising furniture and the thesis refuses it.
 - **Don't** mark the overflow edge of the narrow index strip with a fade — that is a gradient.
-- **Don't** add a photograph or illustration to an ink notice panel — the first viewport holds the question, the answer, and the action, and nothing else.
+- **Don't** add a photograph to a second ink notice panel. The opening panel carries the hero by the client's decision of 4 Dec 2026; the Christmas and contact panels hold the question, the answer and the action, and nothing else. One exception against a written rule is a decision, two is a drift.
+- **Don't** unscope the centred-figure rule in `#nick`, or centre a figure anywhere else. The body column's left edge is what the layout hangs off.
+- **Don't** put a photograph of a person on the page in duotone, or a photograph of the gym in colour. See The Place And People Rule — and note that the duotone is baked into the file, so getting this wrong means re-exporting from an original you may not have.
+- **Don't** frame, border, round, shadow or inset a photograph, and don't bleed one past its column. It is a flat field in the body column like every other block.
 - **Don't** introduce a fourth ground colour or float a tinted card over an existing one.
 - **Don't** reintroduce Thrive Collective's identity (dark charcoal, `#FF5A00`, Montserrat). This site links to Thrive; it must never read as a Thrive sub-page.
 
@@ -453,6 +556,28 @@ A 3px solid ink outline at 3px offset on every link and button, switching to pap
 
 **How much yellow.** Nick's own mockups use plate yellow more freely than this build does — a yellow accent inside several icons, a yellow header bar on a price block. This build keeps it to three kinds of object plus the logo, on the reading that the accent is worth more where it is rare. That is a judgement, not a finding, and it is his to overturn. Note that the logo's yellow is invisible to the audit query in `CLAUDE.md`, because it lives inside an SVG loaded through an `<img>`: that check still returns 3 / 16 / 1 and always will.
 
+**Nick in colour.** Under The Place And People Rule, `nick-portrait`,
+`between-sets` and `training` should be colour and are duotone. This is not a
+decision anybody has taken — the duotone is baked in at export and the colour
+cannot be recovered from the shipped files, so it is waiting on the originals
+from Nick's Drive folder. Until they arrive he is the only person on his own
+site who is not in colour. The hero stays duotone either way; that one was
+chosen.
+
 Every other visual decision recorded above is closed.
 
-<!-- Provenance: code-led build; no comp exists and none is owed. No shipping rasters exist, so there is no raster provenance to record — the only images in the repo are review screenshots under .impeccable/review/, which are evidence, not shipped assets. -->
+<!-- Provenance: code-led build; no comp exists and none is owed.
+
+     Shipping rasters, as of 4 Dec 2026: sixteen photographs in img/, all
+     supplied by the client — his own camera roll, plus five files taken from
+     Thrive Collective's own repository at E:/Git/Thrive with his say-so. None
+     is generated, stock or licensed. Eight are duotoned to the page's ink ramp
+     at export and eight ship in colour; all sixteen are stripped of EXIF.
+     Per-file provenance, the consent position on the four Thrive biographies
+     and the photographs, and the open question of what the Thrive shoot's
+     licence covers for a separate commercial entity, are in CONTENT.md §4 and
+     §7 — that is the record, not this file.
+
+     img/logo-reversed.svg and img/icon.png are from the client's Nov 2026
+     Logo D pack, supplied 3 Dec 2026. Screenshots under .impeccable/review/
+     are evidence, not shipped assets. -->
