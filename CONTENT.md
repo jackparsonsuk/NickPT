@@ -109,6 +109,18 @@ Three things still worth knowing:
   from him, not from us.
 - **Neither has a town**, so neither cite claims one.
 
+**The framing line came off the page — 4 Dec 2026.** The section opened with
+*"Two so far, in their own words. Stuart's has been shortened; nothing has been
+reworded."* Nick asked for it gone so the quotes stand on their own, and more are
+coming: he is asking **the other PTs at Thrive** for words to fill the section
+out. Two consequences worth holding. The page no longer discloses that Stuart's
+quote is an extract — the shortening is recorded here and nowhere else now, so
+this file is the only record that it was cut and not reworded. And nothing on the
+page counts the quotes any more, which is the right way round: the count moves
+every time a new one lands. If peer words from other trainers do go up, cite each
+one the way Pete's is — name and what they are — so a reader can tell a peer's
+endorsement from a client's.
+
 **Instagram handle — SETTLED 28 Oct 2026.** Stuart's testimonial named Nick as
 `@nick_pt_exeter`, which conflicted with the `@wheres_nick_gone` the page carried.
 Confirmed: **`@nick_pt_exeter` is a new account for the PT work.** The page now
@@ -218,6 +230,14 @@ the page as supplied:
 read 6 sessions £150 / 10 sessions £225 — cheaper per session than the new block
 rates, so the two could not both be live. The client confirmed on 3 Dec 2026
 that the new list wins. Do not reinstate £150 or £225.
+
+**"Gym confidence classes" went with it, and left a miscount behind.** The
+3 Dec price list named four things, so the fifth item in "What I offer" came off
+the page with it — but its own intro still read *"Five ways to train with me"*
+until **4 Dec 2026**, when the client spotted it. It reads "Four ways" now. The
+lesson is cheap: that sentence counts the list under it, so moving an item means
+changing the word. If gym confidence classes come back, the count goes back to
+five with them.
 
 That also closes the three questions this section used to carry: the "around 30%
 off" claim is gone with the panel that made it; the block discount and the
