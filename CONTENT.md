@@ -166,6 +166,151 @@ also satisfies the no-gradients, flat-overprinted-colour rule. Originals are
 untouched in Drive; `scratchpad/prep.py` is the script. **Reversible**: re-export
 without the duotone step if Nick prefers colour.
 
+### The hero portrait — added 4 Dec 2026, and it overturns the contract
+
+The client asked for a photograph of Nick above the fold, forward-facing,
+smiling and in colour, in the order **headline, photograph, lead, action**. That
+is now built, and it overturns two clauses of the direction contract at the top
+of `index.html`: **FIRST VIEWPORT**, which specifies the opening panel with no
+photograph and no illustration in it at all, and the **THESIS** line, which
+refuses "the arms-folded trainer hero". The supplied shot is Nick with his arms
+folded. It is his page and his call, and this is the record of the call, not an
+objection to it.
+
+**The action had to move to keep it.** Stacked as asked, a 15rem portrait
+between the headline and the lead pushed the yellow WhatsApp link off a
+1440x900 laptop — the one element on the page that converts anybody. Above
+960px the photograph now takes a column beside the lead and the action instead
+of a band above them. Source order and the client's reading order are unchanged,
+and every screen below 960px still stacks exactly as he asked.
+
+**Duotone, settled 4 Dec 2026.** The client asked for colour and then chose
+duotone once he could see both in place, which is the right call and worth
+recording as a decision rather than a default. The shot is Nick in front of
+Thrive's orange hexagon, and it fills about a third of the frame: in colour it
+became the loudest object on the page and competed directly with the
+plate-yellow action two inches away — two warm accents, Thrive's the bigger one,
+on a page whose brand rule is to look *deliberately unlike* Thrive. In duotone
+the yellow action is unmistakably the only bright thing in the first viewport,
+which is that rule working as written. `img/nick-hero.webp` is the duotone; the
+colour variant is not kept.
+
+**It does not generalise, and saying that it did was wrong.** This file briefly
+recorded the hero choice as a rule covering all eight photographs. The client
+rejected that the moment he saw four monochrome faces, and he was right: the
+duotone's stated reason, three paragraphs up, is *Thrive's orange on a page that
+is not Thrive's*. That is an argument about photographs of the gym. It is not an
+argument about faces, and four black-and-white portraits work directly against
+the "more approachable" brief these photographs were commissioned for. The rule
+in force from **4 Dec 2026** is:
+
+- **Photographs of the place — the gym, the kit, the room — are duotoned.** That
+  is where Thrive's orange lives in bulk and where it would colonise the page.
+  `facility`, `rack`, `dumbbells`, `plates` stay as they are.
+- **Photographs of people are in colour.** The four roster faces and the
+  founders' group shot are colour as of 4 Dec 2026.
+- **The hero is the deliberate exception**, and only because of where it sits:
+  it is the one photograph on an ink ground, inches from the plate-yellow
+  action, in the only viewport that has to convert anybody. The client chose it
+  with both versions in front of him.
+
+**Two loose ends this leaves.** `nick-portrait.webp` in About is a photograph of
+a person and should be colour under the rule above — but the duotone is baked in
+at export and the colour cannot be recovered from the shipped file. It needs the
+original from Nick's Drive folder. And `between-sets.webp` and `training.webp`
+are both Nick, so they are people-photographs by the same test and have the same
+problem. Until those originals come back, Nick is the only person on his own
+site who is not in colour.
+
+**The ramp is matched numerically, not by eye.** `prep.py` did not survive the
+scratchpad, so the mapping was rebuilt and then checked against the shipped
+photos rather than assumed: autocontrast at cutoff 1, a gamma of **1.18**, then
+a per-channel LUT from `--ink` to `--paper`. The gamma is the whole point. The
+naive version came out about 20 levels lighter in the midtones than everything
+else on the page — the same ramp, the wrong density, which is exactly the kind
+of mismatch that reads as "that photo looks odd" without anyone being able to
+say why. The shipped file means 111.5 / 116.2 / 118.3 against
+`nick-portrait.webp`'s 110.7 / 115.3 / 117.5. **Re-measure against an existing
+photo when adding another**, rather than trusting the numbers above to be
+reachable from a different source image.
+
+**It is only 530x640, and that is the chat client's doing, not Nick's.** The
+EXIF says iPhone 14 Pro, so the original is around 3024x4032. At 530px the
+portrait cannot be drawn wider than about 15rem without going soft on a 2x
+screen, which is why it is 15rem. **Ask for the original file rather than a
+paste.**
+
+**It arrived with GPS in its EXIF** — 50°42'20.67"N, 3°31'50.03"W, dated
+24 Feb 2026 — exactly the hazard the housekeeping note below describes. Stripped
+on export, along with everything else: the shipped file carries no metadata at
+all. The rule held because somebody checked. Keep checking.
+
+### Thrive's own photography is in `E:/Git/Thrive`, and it is better than ours
+
+Found 4 Dec 2026 when the client pointed at the repo. Nothing has been copied
+across yet.
+
+- `website/src/assets/gallery/09-the-team-at-thrive-collective.jpeg` — 1600x1200,
+  no EXIF. **Three people, not five**: Mark Flynn on the left, Nick in the
+  centre, Tom Bottoms on the right. The client asked for "the group picture of
+  all of us"; this is the three founders. It fits the Thrive blurb's own
+  sentence about being founded by three people exactly, but it is not the whole
+  team, and the roster under it names four others. Worth putting back to him.
+- `website/public/images/pts/{tom,mark,nick,sarah,charlie}.jpg` — **4000x6000**,
+  shot on a Sony ILCE-7M3 on 28 Feb 2026, all five in the same setup against
+  the orange hexagon. No GPS. They would make a genuinely consistent thumbnail
+  set, and they are drenched in Thrive orange, which is the duotone argument
+  again at five times the size.
+
+These are Thrive's files and presumably a photographer's work. Nick is a
+co-founder and asked for them, but his personal training business is a separate
+commercial entity from Thrive, and nobody has checked what the shoot's licence
+says. Worth one question before they ship.
+
+### The last two photographs — in, 4 Dec 2026
+
+Both arrived as files in the client's Downloads folder after the chat paste
+failed to reach disk. Both are in About, which is where Nick's story lives and
+deliberately not next to the prices.
+
+**The before and after** (`journey-before.webp` 833x974, `journey-after.webp`
+625x974). The dates he asked to have removed sat in a grey band *above* each
+frame rather than over the body, so they cropped away without touching the
+photograph; the black letterboxing went with them. **They are two files, not one
+composite, and the grid columns are `833fr 625fr` — the frames' own pixel
+widths.** That is load-bearing: the two source frames are different widths, so
+equal columns would draw the narrower second frame taller, scaling Nick up in
+the "after" and flattering the comparison. Proportional columns render both at
+one height and therefore one scale. Measured in the browser: both 355px tall.
+The pair also does not collapse to one column on a phone the way `.slots` does,
+because two portrait frames side by side still compare and one above the other
+is not a before and after at all.
+
+Note this reverses Nick's own August decision to keep the page off weight-loss
+positioning. Putting it beside the sofa paragraph rather than near the prices is
+what keeps it reading as credential rather than as a results claim, which is the
+distinction `CLAUDE.md` draws. **If it ever moves next to a price, that
+distinction is gone.**
+
+**Nick with the three children** (`nick-kids.webp`, 480x640). Capped at 15rem,
+which is exactly half the file's 480px width, so it stays sharp at 2x rather
+than being drawn soft.
+
+**It arrived with GPS for what is almost certainly the family home** —
+50°44'09"N, 3°29'56"W, a different location from the gym shots, timestamped
+31 Dec 2025. Stripped, with every other tag. This is the second supplied file in
+one day carrying coordinates, and this one pairs house coordinates with
+photographs of three identifiable children. The habit of stripping is not
+housekeeping; on this file it is the point. Nick is their parent and asked for
+the photograph in writing, which settles the permission — but he should know
+what was in the file he sent.
+
+**A note on the group shot.** The client also supplied it here as
+`image3.jpeg`, but at 640x480 against the 1600x1200 already in the Thrive repo,
+so the repo copy is the one that ships. Worth remembering that what reaches a
+chat window is frequently a downscaled copy: the hero came through the same way
+at 530x640 from an iPhone 14 Pro original.
+
 ### What could not be used
 
 - **`photo one - pt training.jpg`** — two members of the public clearly
@@ -213,16 +358,43 @@ All live and correct as of 19 Aug 2026:
 
 ## 6. Prices and the Christmas offer
 
-**Rewritten 3 Dec 2026** from a price list Nick supplied that same day. Now on
-the page as supplied:
+**Rewritten 3 Dec 2026**, then **restructured 4 Dec 2026** when Nick's adviser
+told him the 3 Dec figures were too cheap. He did not replace them — he
+relabelled them as an offer and set higher standard rates above. So the page now
+carries two session tables at once, and on 4 Dec it also gained his list of
+what a client gets for the money. On the page as supplied:
+
+**Session rates until 12 January — a Christmas and January offer**
 
 - Personal training **£35** a session
 - **£32.50** a session in a block of six (**£195**)
 - **£30** a session in a block of ten (**£300**)
+
+**Session rates from 13 January — standard**
+
+- Personal training **£40** a session
+- **£37.50** a session in a block of six
+- **£35** a session in a block of ten
+
+**Undated, and unchanged on 4 Dec**
+
 - Group sessions from **£10** per person, inclusive of both parties for
   dads-and-lads and dads-and-daughters
 - Online coaching from **£90 a month**, including a personalised programme,
   weekly check-ins and a dedicated training app
+
+These two sit under their own heading rather than inside either dated group,
+because a date above them would say they change on the 13th, and they do not.
+
+**What's included** — Nick's list of 4 Dec 2026, in his words, as a tick list at
+the foot of the section: an initial consultation and trial session; personalised
+sessions in the gym; an additional home or gym session to do on your own, if
+required; access to his training app, with programme and progress tracking;
+regular check-ins and accountability; support between sessions by WhatsApp or
+the app; healthy habit goals, such as daily steps; general nutrition guidance.
+
+**Still live, and closing first**
+
 - Christmas offer: book a block **before 6 December** and get a seventh session
   free with a six, or two more free with a ten
 
@@ -249,6 +421,18 @@ Still open:
 - **The free-session offer closes 6 December 2026, and nothing removes it.** The
   `#christmas` panel is a self-contained ink panel with no nav link precisely so
   it can be cut in one go. After the 6th it is false, not merely stale. Cut it.
+  **This got more urgent on 4 Dec 2026**, because the page now says "Christmas"
+  about two different things with two different end dates: the free sessions in
+  that panel, which stop on the 6th, and the discounted session rates in Prices,
+  which run to 12 January. For two days that is merely busy. From the 7th it is
+  wrong, and the obvious repair is to let the panel carry the January offer
+  instead of the free sessions — its £195 and £300 figures are the offer block
+  totals and stay true until the 12th, so only the lead line and the free-session
+  sentences would change. **Nick has not been asked which he wants**, and the
+  panel is the page's loudest object, so it is his call, not a tidy-up.
+- **The offer's own end date needs a time.** "Until 12 January" is on the page
+  because Nick wrote "running until 12th Jan". Whether that means bookings taken
+  *on* the 12th still get the offer rate is not stated, and somebody will ask.
 - **The 12 days of Christmas giveaway** is mentioned on the page as a pointer to
   Instagram and nothing more — Nick supplied no prizes, dates or entry
   mechanism. If it should be a real panel, those have to come from him.
@@ -266,7 +450,7 @@ dads-and-daughters groups are priced when more than one child comes.
 ## 7. Other people's details — confirm before launch
 
 The Thrive section carries four trainer biographies (Tom Bottoms, Mark Flynn,
-Sarah Patterson, Charlie Reynolds) exactly as Nick supplied them, including
+Sara Pattinson, Charlie Reynolds) exactly as Nick supplied them, including
 third-party claims — a Stanford athletic scholarship, national bodybuilding
 competition, specific qualifications, and that two of them are mid-training for
 further ones.
@@ -274,12 +458,45 @@ further ones.
 **Each of those four should see their own paragraph before this goes live.** They
 are factual claims about named people on a site none of them controls, and two of
 them are described as *currently* training towards something, which will date.
-Charlie Reynolds and Sarah Patterson are not Thrive co-founders and are listed
+Charlie Reynolds and Sara Pattinson are not Thrive co-founders and are listed
 with their own businesses, so their consent matters most.
 
 Also: Tom's biography ends "or myself with my own weight loss journey", which is
 Nick's voice inside a paragraph about Tom. It reads correctly on the page because
 the whole section is written in the first person, but check he is happy with it.
+
+**Sara's name and her business were both wrong — corrected 4 Dec 2026.** She
+was on the page as *"Sarah Patterson, Personal Trainer, Evolve Fitness Exeter"*
+from the build until Nick corrected it: she is **Sara Pattinson**, and her
+business is now **Strong from Here**. Her own paragraph opened with the wrong
+spelling too, and that is fixed. "Exeter" went with the old business name rather
+than being carried over, because it was part of *Evolve Fitness Exeter* and is
+not part of *Strong from Here*; if she trades under a place line, it has to come
+from her. This is the clearest argument yet for the consent pass above — a named
+third party's name and business were both wrong on a public page for over a
+month, and the only reason they are right now is that Nick happened to re-read
+his own copy.
+
+**"Sara" conflicts with Thrive's own site — unresolved 4 Dec 2026.** Nick
+corrected her to **Sara Pattinson**. The Thrive repo at `E:/Git/Thrive`
+(`website/src/pages/MeetPTsPage.tsx`) says **Sarah Pattinson**, and that is what
+Thrive's live site shows. So the surname Nick corrected matches Thrive, and the
+first name he corrected contradicts it. One of the two is wrong and it is not
+ours to guess: either this page is now the only place she is "Sara", or Thrive's
+site has had her first name wrong all along and needs the same fix. Her own
+paragraph here follows Nick's correction in the meantime, because he asked for
+it explicitly. **Ask her, not Nick.** This is the second name error in that one
+entry in a month, and she is a named third party with her own business.
+
+**Tom gained T60 — 4 Dec 2026.** His role line now reads **"Co-founder, founder
+of T60, and personal trainer"**, Nick's wording. It connects to something the
+page already says: the "Where I train" section lists T60 at Seale Hayne as one
+of Nick's venues, and until now nothing explained what T60 was or who ran it.
+Two small costs to weigh: it breaks the parallel with Mark's line that removing
+the rank had just created, and it is the only role line in sentence case — the
+other three are Title Case, though `styles.css` says sentence case was the
+intent for `.rows-role` all along. Normalising the other three has not been
+asked for.
 
 **Tom lost the "Lead" — 4 Dec 2026.** His role line read *"Co-Founder & Lead
 Personal Trainer"*. The client asked for the title off, then confirmed the

@@ -225,6 +225,20 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       <div class="law-index" aria-hidden="true"></div>
       <div class="law-body">
         <h1>Personal training for those who want to keep up, and stay&nbsp;there<span class="stop" aria-hidden="true"></span></h1>
+        <!-- The client asked on 4 Dec 2026 for a photograph of Nick above the
+             fold, in this order: headline, photograph, lead, action. That
+             overturns the FIRST VIEWPORT clause of the direction contract at
+             the top of this file, which specifies this panel with no
+             photograph in it at all, and the THESIS line that refuses the
+             arms-folded trainer hero. It is his page and his call; it is
+             written down in CONTENT.md rather than quietly absorbed.
+             Never lazy-loaded: it is the first thing under the headline, so
+             loading="lazy" here would cost the largest paint on the page. -->
+        <figure class="shot shot-hero">
+          <img src="img/nick-hero.webp" width="530" height="640"
+               alt="Nick, arms folded and smiling, in front of the Thrive Collective hexagon on the gym wall."
+               fetchpriority="high" decoding="async">
+        </figure>
         <p class="lead">I'm Nick, a dad of three based in Exeter, Devon, and I know what it's like to look at your own kids and want to be better for them.</p>
 
         <div class="act">
@@ -248,9 +262,24 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
           <p>If that sounds like you, or someone you love, I might be the right person to help. I'm currently training towards my Personal Trainer qualification, which I'll complete by Christmas, and I'm building my own training business alongside my ongoing work at Thrive Collective.</p>
           <p>I've also lived with ME since I was seventeen, so I understand fatigue, low energy days, and having to work with your body rather than against it, on a personal level. That's not a specialist qualification, just real, lived understanding that I bring into every session.</p>
         </div>
+        <!-- Nick's own comparison, supplied 4 Dec 2026. The dates he asked to
+             have removed were in a grey band above each frame rather than over
+             the body, so they cropped away without touching the photograph.
+             It sits here, next to the sofa paragraph, and deliberately nowhere
+             near the prices: his story is credential, not product, and the same
+             two frames beside a price list read as a results claim. -->
+        <figure class="shot pair">
+          <img src="img/journey-before.webp" width="833" height="974" alt="Nick at his heaviest, standing against a plain wall." loading="lazy" decoding="async">
+          <img src="img/journey-after.webp" width="625" height="974" alt="Nick now, in the same pose against the same wall." loading="lazy" decoding="async">
+          <figcaption>Where I started, and where I am now.</figcaption>
+        </figure>
         <figure class="shot shot-portrait">
           <img src="img/nick-portrait.webp" width="1200" height="1600" alt="Nick, in a Thrive Collective top, glancing at the watch on his wrist on the gym floor." loading="lazy" decoding="async">
           <figcaption>Nick at Thrive Collective, Exeter.</figcaption>
+        </figure>
+        <figure class="shot shot-small">
+          <img src="img/nick-kids.webp" width="480" height="640" alt="Nick at home with his three young children, all laughing." loading="lazy" decoding="async">
+          <figcaption>With my three.</figcaption>
         </figure>
       </div>
     </div>
@@ -372,18 +401,111 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       </div>
       <div class="law-body">
         <h2 id="prices-h">Prices</h2>
+        <!-- Three dated groups rather than one flat list, because the session
+             rate now depends on when you book. The figures Nick supplied on
+             3 Dec 2026 became a Christmas and January offer on 4 Dec 2026, and
+             his standard rates start the day it closes. Groups and online
+             coaching did not move, so they sit outside the dates rather than
+             under one of them, where a date would imply they change too.
+             It is the shared .rows arrangement three times under .sub heads,
+             which is the pattern the Thrive roster already uses, and the row
+             headings step to h4 under those heads for the same reason. -->
+        <p>Session rates are a Christmas and January offer until 12 January. My standard rates start on the 13th.</p>
+
+        <h3 class="sub">Until 12 January</h3>
         <ul class="rows">
           <li>
-            <h3>Personal training sessions, £35</h3>
+            <h4>Personal training sessions, £35</h4>
             <p>Book a block and the rate comes down: £32.50 a session for six, £30 a session for ten.</p>
           </li>
+        </ul>
+
+        <h3 class="sub">From 13 January</h3>
+        <ul class="rows">
           <li>
-            <h3>Group sessions from £10 per person</h3>
+            <h4>Personal training sessions, £40</h4>
+            <p>Book a block and the rate comes down: £37.50 a session for six, £35 a session for ten.</p>
+          </li>
+        </ul>
+
+        <h3 class="sub">Groups and online coaching</h3>
+        <ul class="rows">
+          <li>
+            <h4>Group sessions from £10 per person</h4>
             <p>Dads and lads and dads and daughters sessions are inclusive of both parties.</p>
           </li>
           <li>
-            <h3>Online coaching from £90 a month</h3>
+            <h4>Online coaching from £90 a month</h4>
             <p>A personalised programme, weekly check-ins, and a dedicated training app.</p>
+          </li>
+        </ul>
+
+        <h3 class="sub">What's included</h3>
+        <!-- Nick's own list, 4 Dec 2026, in his words. The tick glyph already
+             means "included" on this page, so this is the existing .ticks
+             arrangement rather than a fourth kind of list, and the items are
+             plain lines rather than headings because each one is a line.
+             The authored moment stays single: app.js observes "#ticks li" and
+             nothing else, so these ticks are the stylesheet's stamped default
+             and never animate. The tick cannot come from the sprite — a CSS
+             class rule does not reach inside a <use> shadow tree, which is why
+             every tick on this page is inline. -->
+        <ul class="ticks">
+          <li>
+            <svg class="tick" viewBox="0 0 24 24" aria-hidden="true">
+              <rect class="tick-box" x="1" y="1" width="22" height="22"/>
+              <path class="tick-mark" d="M6 12.5l4 4 8-8"/>
+            </svg>
+            <div><p>An initial consultation and trial session.</p></div>
+          </li>
+          <li>
+            <svg class="tick" viewBox="0 0 24 24" aria-hidden="true">
+              <rect class="tick-box" x="1" y="1" width="22" height="22"/>
+              <path class="tick-mark" d="M6 12.5l4 4 8-8"/>
+            </svg>
+            <div><p>Personalised sessions in the gym.</p></div>
+          </li>
+          <li>
+            <svg class="tick" viewBox="0 0 24 24" aria-hidden="true">
+              <rect class="tick-box" x="1" y="1" width="22" height="22"/>
+              <path class="tick-mark" d="M6 12.5l4 4 8-8"/>
+            </svg>
+            <div><p>An additional home or gym session to do on your own, if required.</p></div>
+          </li>
+          <li>
+            <svg class="tick" viewBox="0 0 24 24" aria-hidden="true">
+              <rect class="tick-box" x="1" y="1" width="22" height="22"/>
+              <path class="tick-mark" d="M6 12.5l4 4 8-8"/>
+            </svg>
+            <div><p>Access to my training app, with your programme and progress tracking.</p></div>
+          </li>
+          <li>
+            <svg class="tick" viewBox="0 0 24 24" aria-hidden="true">
+              <rect class="tick-box" x="1" y="1" width="22" height="22"/>
+              <path class="tick-mark" d="M6 12.5l4 4 8-8"/>
+            </svg>
+            <div><p>Regular check-ins and accountability.</p></div>
+          </li>
+          <li>
+            <svg class="tick" viewBox="0 0 24 24" aria-hidden="true">
+              <rect class="tick-box" x="1" y="1" width="22" height="22"/>
+              <path class="tick-mark" d="M6 12.5l4 4 8-8"/>
+            </svg>
+            <div><p>Support between sessions by WhatsApp or the app.</p></div>
+          </li>
+          <li>
+            <svg class="tick" viewBox="0 0 24 24" aria-hidden="true">
+              <rect class="tick-box" x="1" y="1" width="22" height="22"/>
+              <path class="tick-mark" d="M6 12.5l4 4 8-8"/>
+            </svg>
+            <div><p>Healthy habit goals, such as daily steps.</p></div>
+          </li>
+          <li>
+            <svg class="tick" viewBox="0 0 24 24" aria-hidden="true">
+              <rect class="tick-box" x="1" y="1" width="22" height="22"/>
+              <path class="tick-mark" d="M6 12.5l4 4 8-8"/>
+            </svg>
+            <div><p>General nutrition guidance.</p></div>
           </li>
         </ul>
         <p class="after-rows">Other arrangements are available on request. I'd always rather help someone into fitness than let cost get in the way of their journey, so do get in touch if you'd like to talk it through.</p>
@@ -403,6 +525,18 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
           <p>Thrive Collective is a small, welcoming personal training facility in Marsh Barton, Exeter, built around one simple idea: fitness should be accessible, enjoyable, and sustainable for everyone, at every age and stage of life. It's a private, judgement-free space that celebrates diversity and encourages everyone, whatever their starting point, to do better for themselves.</p>
           <p>It was founded by three people who arrived at the same vision from different directions: Tom Bottoms, Mark Flynn, and myself.</p>
         </div>
+        <!-- Thrive's own photograph, from their repo. It is the three founders,
+             which is what the paragraph directly above names — not the whole
+             team, and the client asked for "all of us", so it may not be the one
+             he meant. In colour: this is a photograph of people, and the
+             duotone exists to keep Thrive's orange off a page that is not
+             Thrive's, which is an argument about the gym, not about faces. -->
+        <figure class="shot shot-team">
+          <img src="img/thrive-team.webp" width="1600" height="1200"
+               alt="Mark Flynn, Nick and Tom Bottoms standing together beside a squat rack on the Thrive Collective gym floor."
+               loading="lazy" decoding="async">
+          <figcaption>Thrive Collective's three founders: Mark Flynn, Nick, and Tom&nbsp;Bottoms.</figcaption>
+        </figure>
 
         <h3 class="sub">My part in the story</h3>
         <div class="prose">
@@ -414,25 +548,42 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
           <p>Thrive Collective's trainers each bring their own specialism and story, and I'm proud to be surrounded by this level of experience and care.</p>
         </div>
 
-        <ul class="rows">
+        <!-- The client's first choice was a click-to-reveal accordion. These are
+             four short paragraphs on a page whose whole thesis is plain readable
+             information, so they stay open and take his own fallback instead:
+             a face per row. The list is still the shared .rows arrangement with
+             a modifier, not a fifth kind of list. -->
+        <ul class="rows faces">
           <li>
-            <h4>Tom Bottoms</h4>
-            <p class="rows-role">Co-Founder &amp; Personal Trainer</p>
+            <img class="face" src="img/team-tom.webp" width="320" height="320" alt="" loading="lazy" decoding="async">
+            <div class="who">
+              <h4>Tom Bottoms</h4>
+              <p class="rows-role">Co-founder, founder of T60, and personal trainer</p>
+            </div>
             <p>Born and raised in Exeter, Tom has built his career around a space where nobody feels left behind. A Level 3 qualified Personal Trainer with additional specialist qualifications in pre- and post-natal exercise, his track record includes supporting a national swimming champion to a full athletic scholarship at Stanford and working with competitive motor sports athletes, alongside the quieter wins, like helping a new mum regain her strength, or myself with my own weight loss journey.</p>
           </li>
           <li>
-            <h4>Mark Flynn</h4>
-            <p class="rows-role">Co-Founder &amp; Personal Trainer</p>
+            <img class="face" src="img/team-mark.webp" width="320" height="320" alt="" loading="lazy" decoding="async">
+            <div class="who">
+              <h4>Mark Flynn</h4>
+              <p class="rows-role">Co-Founder &amp; Personal Trainer</p>
+            </div>
             <p>Having gone through his own significant weight loss journey before qualifying as a PT, Mark knows first-hand what it feels like to want change and to discover what you're truly capable of. He runs dedicated men's and women's groups bringing movement and mental wellbeing together, and is currently training to become a counsellor.</p>
           </li>
           <li>
-            <h4>Sarah Patterson</h4>
-            <p class="rows-role">Personal Trainer, Evolve Fitness Exeter</p>
-            <p>Sarah understands what it feels like to rediscover your own body, more than once, from returning to movement after two caesareans to competing nationally in bodybuilding. A Level 3 Personal Trainer and Seated Exercise Instructor, she's currently working towards a specialist qualification in perimenopause and menopause fitness coaching.</p>
+            <img class="face" src="img/team-sarah.webp" width="320" height="320" alt="" loading="lazy" decoding="async">
+            <div class="who">
+              <h4>Sara Pattinson</h4>
+              <p class="rows-role">Personal Trainer, Strong from Here</p>
+            </div>
+            <p>Sara understands what it feels like to rediscover your own body, more than once, from returning to movement after two caesareans to competing nationally in bodybuilding. A Level 3 Personal Trainer and Seated Exercise Instructor, she's currently working towards a specialist qualification in perimenopause and menopause fitness coaching.</p>
           </li>
           <li>
-            <h4>Charlie Reynolds</h4>
-            <p class="rows-role">Personal Trainer &amp; Founder of Cloud9 Wellness</p>
+            <img class="face" src="img/team-charlie.webp" width="320" height="320" alt="" loading="lazy" decoding="async">
+            <div class="who">
+              <h4>Charlie Reynolds</h4>
+              <p class="rows-role">Personal Trainer &amp; Founder of Cloud9 Wellness</p>
+            </div>
             <p>With over ten years of coaching experience, a degree in Physical and Outdoor Education, and Level 3 Personal Training and GP Referral qualifications, Charlie brings a calm, strategic approach to long term behaviour change through his three-phase process: Lifestyle, Build and Thrive.</p>
           </li>
         </ul>

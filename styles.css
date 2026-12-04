@@ -439,6 +439,34 @@ a:hover { text-decoration-thickness: 3px; }
 }
 .after-rows { margin-top: calc(var(--unit) * 4); }
 
+/* The Thrive roster is the one .rows list that carries a face per row. The
+   modifier lives here rather than on .rows itself, because Where I train and
+   Prices share that class and neither has a photograph in it. The text goes in
+   a wrapper div for the same reason .ticks li does: without it the h4 and both
+   paragraphs each become their own grid cell. */
+.rows.faces li {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  column-gap: calc(var(--unit) * 3);
+  align-items: start;
+}
+.rows.faces .who { grid-column: 2; grid-row: 1; }
+.rows.faces li > p { grid-column: 2; grid-row: 2; }
+.rows.faces .face { grid-row: 1 / span 2; }
+/* Square, cropped to the face. object-fit does the work so the intrinsic 1:1
+   file never has to match the box exactly. alt is empty in the markup: the
+   name is the very next thing read out, and naming the person twice is noise. */
+.face {
+  display: block;
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+}
+/* Thrive's own group photograph. Capped rather than full-bleed: at the body
+   column's full width a 4:3 frame stands over 600px tall and swamps the
+   paragraph it illustrates. */
+.shot-team { max-width: 38rem; }
+
 /* ---------- the tick list: the page's one authored moment ---------- */
 
 .ticks {
@@ -464,6 +492,10 @@ a:hover { text-decoration-thickness: 3px; }
   max-width: 58ch;
   color: var(--steel);
 }
+/* "What's included" is a tick list of plain lines rather than headings with
+   notes under them, so its only child is the p that this margin was written to
+   push away from an h3 that is not there. */
+.ticks p:first-child { margin-top: 0; }
 /* A tick box is the signature device drawn one square at a time, so it is built
    to the same 24-unit grid and even 2-unit stroke as the marks. */
 .tick { width: 32px; height: 32px; margin-top: 2px; }
@@ -478,9 +510,16 @@ a:hover { text-decoration-thickness: 3px; }
   stroke-dashoffset: 0;
 }
 /* Default is stamped. Only a browser that both runs JS and allows motion
-   un-stamps them, so the static reading is never the broken one. */
-.js-motion .tick-mark { stroke-dashoffset: 18; }
-.js-motion .is-stamped .tick-mark {
+   un-stamps them, so the static reading is never the broken one.
+
+   Scoped to #ticks, which is the list app.js actually observes. Unscoped, this
+   rule un-stamped every tick on the page while only #ticks was ever stamped
+   back, so the "What's included" list below the prices sat permanently empty —
+   the exact failure the inversion exists to prevent, reintroduced by a second
+   tick list rather than by a missing one. The un-stamping belongs to the list
+   that animates. */
+.js-motion #ticks .tick-mark { stroke-dashoffset: 18; }
+.js-motion #ticks .is-stamped .tick-mark {
   stroke-dashoffset: 0;
   /* Exponential ease-out: the stroke carries weight into its stop and settles,
      rather than snapping or bouncing. */
@@ -520,6 +559,53 @@ a:hover { text-decoration-thickness: 3px; }
 .shot img,
 .slots img { display: block; width: 100%; height: auto; }
 .shot-portrait { max-width: 26rem; }
+/* Capped to the file's own width so it stays sharp on a 2x screen: the supplied
+   frame is 480px across and 15rem is exactly half of that. */
+.shot-small { max-width: 15rem; }
+/* The before and after.
+
+   The columns are 833fr and 625fr, which are the two frames' own pixel widths,
+   and that is the whole point rather than a quirk. Equal columns would render
+   the narrower frame taller, scaling Nick up in the second photograph and
+   making the comparison flatter it — a lie told by a grid. Proportional columns
+   draw both frames at one height and therefore one scale.
+
+   It also does not collapse to a single column on a phone, which .slots does:
+   two portrait frames side by side at 150px still compare, and one above the
+   other is not a before and after at all. */
+.pair {
+  display: grid;
+  grid-template-columns: 833fr 625fr;
+  gap: calc(var(--unit) * 1.5);
+  max-width: 34rem;
+}
+.pair img { align-self: end; }
+.pair figcaption { grid-column: 1 / -1; }
+/* The hero portrait, and narrower than the About one on purpose. The supplied
+   file is 530px wide, so 15rem is about as large as it can be drawn before it
+   goes soft on a 2x screen. */
+.shot-hero { max-width: 15rem; }
+/* Stacked, the photograph costs the first viewport its action. The client's
+   order is headline, photograph, lead, action, and that is the DOM order and
+   what every narrow screen gets. But at 960px and up a 15rem portrait inserted
+   between the headline and the lead pushes the yellow WhatsApp link off a
+   1440x900 laptop — and that link is the only thing on this page that converts
+   anybody. So above 960px the photograph takes a column beside the lead and the
+   action rather than a band above them: same reading order, same source order,
+   and the action comes back above the fold. Explicit placement, because
+   auto-placement puts .act under the photograph in column one. */
+@media (min-width: 60rem) {
+  #start .law-body {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    column-gap: calc(var(--unit) * 5);
+    align-items: start;
+  }
+  #start h1 { grid-column: 1 / -1; }
+  #start .shot-hero { grid-column: 1; grid-row: 2 / span 2; }
+  #start .lead { grid-column: 2; grid-row: 2; margin-top: calc(var(--unit) * 4); }
+  #start .act { grid-column: 2; grid-row: 3; align-self: start; }
+}
 /* Two columns, fixed: auto-fit resolved to three in the body column and left the
    fourth slot orphaned on its own row. */
 .slots {
@@ -728,6 +814,13 @@ a:hover { text-decoration-thickness: 3px; }
   .tick { width: 24px; height: 24px; }
   .device li { width: 13px; height: 13px; }
   .slots { grid-template-columns: 1fr; }
+  /* At 375px a face beside the text costs the biography a quarter of its
+     column and the paragraph wraps to ribbons. The face keeps the name and the
+     role company on the first row; the biography drops below and takes the
+     full width. */
+  .rows.faces li { grid-template-columns: 68px minmax(0, 1fr); column-gap: calc(var(--unit) * 2); }
+  .rows.faces .face { width: 68px; height: 68px; grid-row: 1; }
+  .rows.faces li > p { grid-column: 1 / -1; grid-row: 2; }
 
   /* Figure and caption share a line: it reads as a price list and saves a
      screen-third over the stacked version. */

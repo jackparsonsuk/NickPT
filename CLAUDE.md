@@ -124,6 +124,17 @@ no-JS and `prefers-reduced-motion` users get the finished state rather than an
 empty one. Preserve that inversion — the naive version leaves empty boxes for
 anyone the animation does not reach.
 
+**The un-stamp rule is scoped to `#ticks`, and that scope is load-bearing.** The
+page has two tick lists: `#ticks` under "What I offer", which animates, and the
+unidentified one under "What's included" in Prices, which does not. `app.js`
+observes `#ticks li` and nothing else, so it is the only list that ever gets
+`.is-stamped` back. While `.js-motion .tick-mark` was unscoped it un-stamped
+every tick on the page and stamped only four of them back, and the eight
+inclusions rendered as empty boxes forever — the exact failure the inversion
+exists to prevent, arrived at from the other direction. A third tick list either
+animates (give it to `app.js`) or stays static (leave it out of both), but the
+un-stamping and the stamping have to name the same list.
+
 ## Content rules
 
 Nick had no photographs and no client testimonials when this was built, and the
@@ -138,15 +149,32 @@ site must never paper over that.
   18 Aug message, the newer text wins: ME since he was seventeen (not "diagnosed
   2007"), the PT qualification **in progress and due by Christmas** (not a
   completed Level 3 Diploma), and no 35kg loss or half-marathon claim.
-- **Prices are real and they move.** As supplied by Nick on **3 Dec 2026**:
-  £35 a session; £32.50 a session in a block of six (£195); £30 a session in a
-  block of ten (£300); groups from £10 a head; online coaching from £90 a month,
-  which includes a personalised programme, weekly check-ins and a dedicated
-  training app. The Christmas panel is now a **free-session offer closing
-  6 December** — a seventh session free with a six-block, two more with a ten —
-  and it replaced the earlier 6-for-£150 / 10-for-£225 offer, which the new block
-  rates contradicted. Do not adjust or extrapolate any of them, and do not
-  reinstate the £150/£225 figures.
+- **Prices are real, they move, and since 4 Dec 2026 there are two sets of them
+  live at once.** Until **12 January** the session rates are a Christmas and
+  January offer: £35 a session; £32.50 a session in a block of six (£195); £30 a
+  session in a block of ten (£300). From **13 January** the standard rates apply:
+  £40 a session; £37.50 a session in a block of six; £35 a session in a block of
+  ten. Groups from £10 a head and online coaching from £90 a month carry no date
+  and did not move, which is why they sit under their own undated heading rather
+  than inside either dated group — a date above them would imply they change too.
+  The offer figures are exactly the prices Nick supplied on 3 Dec 2026 as his
+  standard ones; on 4 Dec 2026 he relabelled them and set higher standards above.
+  Nothing was recalculated, so the two tables must stay distinct and must not be
+  averaged, merged or blended into a single "from" figure. Do not adjust or
+  extrapolate any figure.
+- **The Christmas panel is a third, separate offer, and it closes first.** It is
+  a **free-session offer closing 6 December** — a seventh session free with a
+  six-block, two more with a ten — and it replaced the earlier
+  6-for-£150 / 10-for-£225 offer, which the block rates contradicted. Do not
+  reinstate the £150/£225 figures. Its £195 and £300 block totals are the offer
+  rates and stay true until 12 January, but the free sessions do not: after
+  6 December that panel is false, not stale. It is a self-contained ink panel
+  with no nav link precisely so it can be cut in one go.
+- **"What's included" is Nick's own list of 4 Dec 2026**, in his words, carried
+  as a tick list at the foot of the Prices section. Note that four of its eight
+  items — the training app, the programme, regular check-ins and between-session
+  support — are also what the £90-a-month online coaching line sells. That
+  overlap is on the page as supplied and has not been queried with Nick.
 - **Prices live in the markup only.** The JSON-LD carries a `priceRange` band and
   deliberately no `makesOffer`, so there is exactly one place to edit a number.
   Keep it that way: this site exists so Nick can edit his own copy forever, and a
@@ -171,8 +199,15 @@ site must never paper over that.
   is trustworthy. The page is explicitly *not* positioned as chronic-illness
   coaching or as a weight-loss programme — the user ruled both out.
 - The Thrive section carries **four biographies of other named people** (Tom
-  Bottoms, Mark Flynn, Sarah Patterson, Charlie Reynolds), supplied by Nick and
+  Bottoms, Mark Flynn, Sara Pattinson, Charlie Reynolds), supplied by Nick and
   unverified against those people. Do not embellish them, and do not add a fifth.
+  Two of those details were wrong until **4 Dec 2026**, both corrected by Nick:
+  she is **Sara Pattinson**, not Sarah Patterson, and her business is **Strong
+  from Here**, not Evolve Fitness. Tom's role line gained the business he
+  founded and now reads **"Co-founder, founder of T60, and personal trainer"** —
+  the same T60 at Seale Hayne that the "Where I train" section already names.
+  A name and a business spelt wrong for a month is the argument for the consent
+  pass `CONTENT.md` §7 asks for: nobody but Nick has read these four paragraphs.
 - The starting weight is **twenty stone (126kg)**. The supplied copy originally
   read "twenty five stone (126kg)" — two different weights — and Nick settled it
   from his own data on 24 Aug 2026. The `data-draft` note that flagged it is
@@ -281,8 +316,11 @@ generated comp.
 Its detector does not resolve `calc()`, `var()` or `clamp()`. It therefore
 reports false `cramped-padding` and `flat-type-hierarchy` findings against this
 stylesheet, which uses all three throughout. Measure computed values in a real
-browser before acting on either. At the time of writing that is 24 findings, all
-of them this, and none of them worth acting on.
+browser before acting on either. At the time of writing that is 36 findings, all
+of them `cramped-padding` and none of them worth acting on — it was 24 until
+4 Dec 2026, when the Prices section gained twelve list rows. Every one of those
+rows computes to 24px of block padding, against the 8–16px the detector asks
+for, so the count rises with the row count and means nothing.
 
 ### Why the config suppresses what it does
 
