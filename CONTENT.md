@@ -240,8 +240,8 @@ portrait cannot be drawn wider than about 15rem without going soft on a 2x
 screen, which is why it is 15rem. **Ask for the original file rather than a
 paste.**
 
-**It arrived with GPS in its EXIF** — 50°42'20.67"N, 3°31'50.03"W, dated
-24 Feb 2026 — exactly the hazard the housekeeping note below describes. Stripped
+**It arrived with GPS in its EXIF** — a point in Exeter, dated 24 Feb 2026 —
+exactly the hazard the housekeeping note below describes. Stripped
 on export, along with everything else: the shipped file carries no metadata at
 all. The rule held because somebody checked. Keep checking.
 
@@ -296,14 +296,26 @@ distinction is gone.**
 which is exactly half the file's 480px width, so it stays sharp at 2x rather
 than being drawn soft.
 
-**It arrived with GPS for what is almost certainly the family home** —
-50°44'09"N, 3°29'56"W, a different location from the gym shots, timestamped
-31 Dec 2025. Stripped, with every other tag. This is the second supplied file in
-one day carrying coordinates, and this one pairs house coordinates with
-photographs of three identifiable children. The habit of stripping is not
-housekeeping; on this file it is the point. Nick is their parent and asked for
-the photograph in writing, which settles the permission — but he should know
-what was in the file he sent.
+**It arrived with GPS for what is almost certainly the family home** — a
+different location from the gym shots, timestamped 31 Dec 2025. Stripped, with
+every other tag. This is the second supplied file in one day carrying
+coordinates, and this one pairs house coordinates with photographs of three
+identifiable children. The habit of stripping is not housekeeping; on this file
+it is the point. Nick is their parent and asked for the photograph in writing,
+which settles the permission — but he should know what was in the file he sent.
+
+**The figures themselves are deliberately not written down here**, and were
+taken out of this file on 4 Dec 2026. That a supplied photograph arrived
+carrying a house location is the whole of what this note has to say; the
+coordinates add nothing to it, and writing them beside a description of three
+identifiable children published the thing the stripping was for. Until that
+date every markdown file in this repository was served at nickpt.com — this one
+included, at `https://nickpt.com/CONTENT.md`, which answered 200 — so these
+lines were a page of the site in all but name. **Do not write a coordinate, a
+postcode or a street into any file in this repository.** Describe what the EXIF
+held and stop there. The old figures are still in this file's git history and
+the repository is public on GitHub, which is the argument for never having
+typed them.
 
 **A note on the group shot.** The client also supplied it here as
 `image3.jpeg`, but at 640x480 against the 1600x1200 already in the Thrive repo,

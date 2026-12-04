@@ -1,5 +1,5 @@
 # Nick Davies Personal Training — nickpt.com
-# One page, nothing private, nothing to hold back.
+# One page. Everything disallowed below is a file that is not it.
 
 User-agent: *
 Allow: /
@@ -7,5 +7,11 @@ Allow: /
 # Not a page of the site: the source the share card is rendered from. It is
 # noindex in its own markup too; this is the belt to that pair of braces.
 Disallow: /og-source.html
+
+# Not pages of the site either: the project's working notes. Vercel serves this
+# repository as it stands, so until 4 Dec 2026 they answered 200 to anyone who
+# guessed a filename. They are 404 now — see .vercelignore and vercel.json —
+# and this line is for the crawlers that already hold the URLs.
+Disallow: /*.md
 
 Sitemap: https://nickpt.com/sitemap.xml

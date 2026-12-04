@@ -1,0 +1,19 @@
+# Files that are not part of the site.
+#
+# Vercel serves this repository as it stands — no build command, no output
+# directory — so every committed file is a URL unless something stops it. Until
+# 4 Dec 2026 nothing did, and the project's own working records answered 200:
+# CONTENT.md, which describes photographs of Nick's three children and carried
+# the GPS coordinates stripped out of them, was readable at nickpt.com by
+# anyone who guessed the filename. That is why this file exists.
+#
+# Keeping the records in the repository is right. Serving them was the mistake.
+#
+# vercel.json carries the same rule as a rewrite, because this file is only
+# known to be honoured for CLI uploads and every deployment here comes from a
+# push. Belt and braces: whichever one holds, a .md URL is a 404.
+#
+# A markdown file added here will not be deployed. There is one page on this
+# site and it is index.html; if that ever stops being true, this is one of the
+# two places that has to change.
+*.md

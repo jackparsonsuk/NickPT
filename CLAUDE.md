@@ -48,6 +48,41 @@ this repo. A CLI upload from a dirty working tree cannot.
 No branch but `master` has ever been pushed, so this project has never built a
 preview deployment. Vercel would build one; nothing here has tested it.
 
+**Serving the repository as it stands served the repository's notes too.** There
+is no build step, so every committed file was a URL. Until 4 Dec 2026
+`CONTENT.md`, `DESIGN.md`, `PRODUCT.md` and this file all answered 200 at
+nickpt.com, and `robots.txt` said "nothing private, nothing to hold back" and
+`Allow: /`. `CONTENT.md` describes photographs of Nick's three identifiable
+children and, in the same passage, printed the GPS coordinates of what is almost
+certainly their home — read out of the EXIF of a photo he sent, stripped from
+the shipped image as a privacy measure, and then written down in plain text at a
+public URL. The file documented the discipline and broke it on the same page.
+
+Three things changed, and they are three because the first is not certain to
+fire:
+
+- `.vercelignore` ignores `*.md`, which keeps the files out of the deployment.
+  Vercel documents it for CLI uploads; every deployment here comes from a push,
+  and whether it is honoured on a Git build was not something to bet a child's
+  address on.
+- `vercel.json` rewrites `/(.*).md` to a path that does not exist, so a `.md`
+  URL is a 404 at the edge whatever reached the CDN. **It holds `rewrites` and
+  nothing else.** No `buildCommand`, no `outputDirectory` — the absence of a
+  toolchain is the product decision in `PRODUCT.md` and a `vercel.json` is the
+  easiest place to lose it.
+- `robots.txt` disallows `/*.md`, for crawlers that already hold the URLs.
+
+The coordinates are out of `CONTENT.md` and the note in their place says why
+they are not coming back. **They are still in git history and the GitHub repo
+is public**, so the redaction fixed the website and not the record; nobody has
+decided whether to rewrite history, and that is the client's call. Writing a
+coordinate, a postcode or a street into any file here is the thing not to do.
+
+**`og-source.html`, `.impeccable/config.json`, `.impeccable/design.json` and
+`.impeccable/shot.mjs` are still served**, and nobody has decided whether they
+should be. None of them carries anything about a person. `og-source.html` is
+deliberately reachable-but-unindexed and has its own `robots.txt` note.
+
 To regenerate the share card after editing `og-source.html` (serve first, then):
 
 ```bash
