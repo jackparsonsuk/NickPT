@@ -72,6 +72,15 @@ fire:
   easiest place to lose it.
 - `robots.txt` disallows `/*.md`, for crawlers that already hold the URLs.
 
+**Which of the first two is doing the work is not known**, and finding out means
+deploying with the rewrite removed to see whether `.vercelignore` alone 404s the
+files — which re-exposes them for the length of a deployment. That is not a
+trade worth making to satisfy curiosity, so it stays untested and both stay in.
+Verified on 4 Dec 2026: `CONTENT.md`, `DESIGN.md`, `CLAUDE.md` and `PRODUCT.md`
+answer 404 on the apex and on `nick-pt.vercel.app`, `www` still 308s to the
+apex, and the page, the stylesheet, the script, the sitemap and the images
+still answer 200.
+
 The coordinates are out of `CONTENT.md` and the note in their place says why
 they are not coming back. **They are still in git history and the GitHub repo
 is public**, so the redaction fixed the website and not the record; nobody has
