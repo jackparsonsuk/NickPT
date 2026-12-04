@@ -581,6 +581,28 @@ a:hover { text-decoration-thickness: 3px; }
 }
 .pair img { align-self: end; }
 .pair figcaption { grid-column: 1 / -1; }
+/* All three About figures are centred in their body column, at the client's
+   direction of 4 Dec 2026. Captions centre with them: a frame sitting in the
+   middle of an 850px column with its caption still hung off the left edge
+   reads as a misalignment rather than a choice.
+
+   This is the only place on the page where content leaves the body column's
+   left edge, which the layout law otherwise hangs everything off. It earns the
+   exception because the three frames are three different widths — 544px, 416px
+   and 240px — and centred they taper to a point, where left-aligned they read
+   as three ragged starts under a paragraph that is itself left-aligned. The
+   seam and the index column are untouched, so the law still holds; only the
+   figures inside the column move.
+
+   On a phone the question does not arise: the pair and the portrait already
+   fill the body column edge to edge, so the family photo is the only frame
+   narrow enough to move. This is a desktop decision.
+
+   Scoped to #nick deliberately. The hero already sits in its own 15rem grid
+   column and the Thrive group shot answers to a different section; neither was
+   part of this choice, and an unscoped rule would have made it for them. */
+#nick .shot { margin-inline: auto; }
+#nick .shot figcaption { text-align: center; }
 /* The hero portrait, and narrower than the About one on purpose. The supplied
    file is 530px wide, so 15rem is about as large as it can be drawn before it
    goes soft on a 2x screen. */

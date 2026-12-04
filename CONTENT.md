@@ -311,6 +311,32 @@ so the repo copy is the one that ships. Worth remembering that what reaches a
 chat window is frequently a downscaled copy: the hero came through the same way
 at 530x640 from an iPhone 14 Pro original.
 
+### Centred in the About column — 4 Dec 2026
+
+The three About figures sit in the middle of their body column rather than
+against its left edge. The client asked whether centring would "look smarter",
+first for the family photograph alone, and then — having seen both built — for
+all three.
+
+Building both was the only reason the choice was easy. Centring one frame while
+the two above it stay pinned left reads as a drift; centring all three reads as
+a decision. The frames are 544px, 416px and 240px wide, so centred they taper
+to a point down the column.
+
+What it costs is worth stating. This is the only place on the page where
+content leaves the body column's left edge, and that edge is what the layout
+law hangs everything off — index column, seam, heading and body all on one line
+down the page. The seam and the index column do not move, so the law still
+holds. But the rule in `styles.css` is scoped to `#nick` deliberately and
+should stay that way: an unscoped `.shot { margin-inline: auto }` would centre
+the hero and the Thrive group shot as well, and quietly turn one exception into
+a new house style.
+
+On a phone none of it is visible. The before/after and the portrait already
+fill the body column edge to edge, so the family photograph is the only frame
+narrow enough to move. This is a desktop decision, and most of the traffic
+arrives from a WhatsApp link on a phone.
+
 ### What could not be used
 
 - **`photo one - pt training.jpg`** — two members of the public clearly
