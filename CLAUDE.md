@@ -23,7 +23,7 @@ img/og.png    the rendered share card
 
 ```bash
 python -m http.server 4321          # serve locally at http://localhost:4321
-npx vercel --prod                   # deploy (no build command, no output dir)
+git push origin master              # deploy: Vercel builds every push to master
 npx --yes impeccable detect index.html styles.css app.js   # design anti-pattern scan
 ```
 
@@ -31,6 +31,22 @@ There is no test suite, no linter and no package.json. Do not add a build step,
 a framework, or a dependency without being asked — the absence of a toolchain is
 a deliberate product decision recorded in `PRODUCT.md` under `## Stack`, so that
 Nick can edit his own copy forever.
+
+**Deploying is pushing, and `npx vercel --prod` is not the deploy path** — this
+file said it was until 4 Dec 2026. The Vercel project (`nick-pt`, team
+`toastieteam`) is connected to `github.com/jackparsonsuk/NickPT`, and every
+deployment in its history — eleven at the time of writing — was built from a
+push to `master`, all of them production. There is no build command and no output directory; Vercel
+serves the repo as it stands.
+
+The CLI is logged out on this machine and the repo has no `.vercel/project.json`,
+so `vercel --prod` exits with `No existing credentials found` and deploys
+nothing. Leave it that way. A push is the deploy that leaves a trace: the commit
+sha is on the deployment, so production can always be read back to a line of
+this repo. A CLI upload from a dirty working tree cannot.
+
+No branch but `master` has ever been pushed, so this project has never built a
+preview deployment. Vercel would build one; nothing here has tested it.
 
 To regenerate the share card after editing `og-source.html` (serve first, then):
 
